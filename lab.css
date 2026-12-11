@@ -1,0 +1,111 @@
+/* DogLab: local type, training field notes, kinetic portal and photo viewer. */
+:root{--lab-green:#b8f554;--forest:#103e32;--lab-sans:"Google Sans","Segoe UI",Arial,sans-serif;--lab-hand:"Marck Script",cursive;--lab-display:Unbounded,var(--lab-sans)}
+body,button,.button,.book{font-family:var(--lab-sans)}
+.skip-main{position:absolute;left:1rem;top:.5rem;z-index:20;background:#fff;color:#071b28;padding:.6rem 1rem;border-radius:4px;transform:translateY(-200%)}
+.skip-main:focus{transform:none}
+.brand{gap:.65rem;letter-spacing:normal;color:var(--paper)}.brand:hover{color:white}
+.brand img{margin:0}.brand-lockup{display:grid;align-content:center;justify-items:start}
+.brand-lockup strong{font:400 2.4rem/.80 var(--lab-hand);letter-spacing:-.04em}
+.brand-lockup small{font:550 .59rem/1.05 var(--lab-sans);margin-top:.31rem;letter-spacing:.035em}
+.hero-training-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:650;font-size:.95rem;text-underline-offset:.35em}
+.hero-training-link:hover{text-decoration:underline}
+.section-label{display:flex;align-items:center;gap:.6rem;font:700 .68rem/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#c5f78b;margin:0}
+.section-label i{width:7px;height:7px;border-radius:50%;background:#c5f78b;box-shadow:0 0 0 4px #aaf23d11;flex:none}
+.section-label>span{padding-left:.2em;color:#adc2c3}
+.training-feature{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(38px,7vw,100px);padding-top:clamp(50px,7.2vw,114px);padding-bottom:clamp(44px,6.8vw,95px);border-bottom:1px solid var(--line);position:relative}
+.training-poster{margin:0;position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border:1px solid #335968;border-radius:clamp(15px,2.2vw,26px);background:#031826;box-shadow:0 25px 65px -42px #000b}
+.training-poster>img{display:block;width:100%;height:auto;aspect-ratio:1040/1387;object-fit:contain}
+.poster-copy{position:absolute;z-index:1;left:6%;right:6%;top:58%;transform:translateY(-50%);text-align:center;color:#fff;text-shadow:0 1px 5px #00131d}
+.poster-copy h2{margin:0 auto .5cqi;font:750 clamp(22px,6.6cqi,43px)/1.05 var(--lab-sans);letter-spacing:-.04em}
+.poster-signature{font:400 1.36em/.72 var(--lab-hand);color:#c6fd70;display:inline-block}
+.poster-intro{margin:1cqi auto 1.5cqi;max-width:79%;font:600 clamp(12px,3.55cqi,22px)/1.13 var(--lab-sans);text-wrap:balance}
+.poster-lines{margin:0;padding:0;list-style:none;font:500 clamp(11px,3.15cqi,19px)/1.23 var(--lab-sans)}
+.poster-outro{margin:1.55cqi auto 0;color:#d4fcaa;font:650 clamp(11px,3.15cqi,19px)/1.12 var(--lab-sans);text-wrap:balance}
+.training-index h3{margin:1.2rem 0 1rem;font:800 clamp(40px,5.1vw,80px)/1.02 var(--lab-display);letter-spacing:-.065em}
+.training-index h3 em,.portal-guide h2 em,.after h2 em{color:var(--lab-green)}
+.training-note{max-width:30em;color:#c5d5df;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.5;text-wrap:pretty}
+.goal-list{margin:1.8rem 0 1.55rem;border-bottom:1px solid #34525e}
+.goal-list details{border-top:1px solid #34525e}
+.goal-list summary{display:flex;align-items:center;gap:clamp(10px,1.4vw,25px);min-height:56px;padding:.65rem .15rem;list-style:none;cursor:pointer;font-weight:650;font-size:clamp(.97rem,1.55vw,1.25rem)}
+.goal-list summary::-webkit-details-marker{display:none}
+.goal-list summary:after{content:"+";margin-left:auto;font:400 1.35rem/1 var(--lab-sans);color:var(--lab-green);width:1.3rem;text-align:center}
+.goal-list details[open] summary:after{content:"−"}
+.goal-list summary>span{font:500 .68rem/1 ui-monospace,monospace;letter-spacing:.05em;color:#9eb8bb}
+.goal-list details[open] summary{color:#d8ffa9}
+.goal-list details p{margin:0 1.5rem 1rem clamp(29px,2.8vw,47px);color:#cbd9df;font-size:.96rem;line-height:1.52}
+.training-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:44px;padding:0 0 .25em;border-bottom:1px solid #a6cf74;font-weight:650;color:#d5ffaa}
+.training-cta span{font-size:1.25em;transition:transform .2s}.training-cta:hover{color:white}.training-cta:hover span{transform:translate(.13em,-.13em)}
+/* One bounded sticky stage. The following gallery is real content, not a second animated overlay. */
+#portal{position:relative;height:172vh;height:172svh;margin-top:clamp(32px,5vw,75px);background:#07171d}
+.portal-stage{position:sticky;top:0;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:330px;background:radial-gradient(ellipse at 50% 40%,#20382c 0,#0a1c24 44%,#041624 76%)}
+.portal-marks{position:absolute;z-index:1;top:clamp(16px,5vh,48px);left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;font:550 .63rem/1 ui-monospace,monospace;letter-spacing:.2em;color:#b1c9a7}
+.portal-marks:after{content:"";position:absolute;bottom:-10px;inset-inline:0;height:1px;background:linear-gradient(to right,#95b77b55,transparent 30%,transparent 70%,#95b77b55)}
+.portal-plane{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.portal-art{position:absolute;top:43%;left:50%;width:min(69vh,78vw,730px);width:min(69svh,78vw,730px);aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--gate-scale,1));transform-origin:50% 50%}
+.portal-art svg{overflow:visible;display:block;width:100%;height:100%;transform:rotate(-9deg) scaleX(.86);filter:drop-shadow(0 0 17px #9bf83135)}
+.portal-streams,.portal-glints,.portal-flecks{transform-box:view-box;transform-origin:center}
+.portal-streams{animation:lab-turn 18s linear infinite paused}
+.portal-glints{animation:lab-turn 26s linear reverse infinite paused}
+.portal-flecks{animation:lab-tide 5.2s ease-in-out infinite alternate paused}
+#portal.is-running .portal-streams,#portal.is-running .portal-glints,#portal.is-running .portal-flecks{animation-play-state:running}
+@keyframes lab-turn{to{transform:rotate(360deg)}}
+@keyframes lab-tide{from{transform:rotate(-3deg) scale(.96)}to{transform:rotate(4deg) scale(1.04)}}
+.portal-wash{position:absolute;inset:0;background:var(--forest);opacity:var(--gate-wash,0);pointer-events:none}
+.portal-guide{position:absolute;z-index:2;top:auto;bottom:clamp(18px,5.2vh,62px);left:50%;width:92%;transform:translateX(-50%);margin:0;padding:0;display:grid;justify-items:center;gap:.5rem;color:white;text-shadow:0 1px 5px #05151d}
+.portal-guide .section-label{color:#c4ef95}
+.portal-guide h2{font-size:clamp(30px,min(4.4vw,6.8vh),64px);line-height:1.02;margin:0}
+.portal-guide p:not(.section-label){color:#e0e9e1;line-height:1.32;margin:0;text-wrap:balance}
+.gate-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:.25rem}
+.gate-actions a,.motion-control{min-height:42px;border-radius:99px;background:#08282bdb;padding:.5rem .95rem;color:#efffea;border:1px solid #84aa81;text-decoration:none;font:600 .85rem/1.2 var(--lab-sans);display:inline-flex;align-items:center;gap:.45rem}
+.gate-actions a:hover,.motion-control:hover{background:#1b3f36;color:white}
+.gate-actions a span{color:var(--lab-green)}
+[data-manual-pause="true"] .ribbon>div{animation-play-state:paused}
+.after{position:relative;z-index:1;--cyan:var(--lab-green);--line:#54806c;--soft:#c6ded2;background:linear-gradient(#103e32,#0c3028 50%,#092820);color:#f3fff5}
+.after .eyebrow{color:#d6e8cd}.after .spark{background:var(--lab-green);color:#1e3d19}
+.after .album-head button,.after #more{border-color:#618274;background:#0b3229}
+.after .film{scrollbar-color:#75a37d transparent}.after .primary{color:#11291c;box-shadow:0 3px #718c3d}
+.album .film a,.gallerygrid a{position:relative;display:block}
+.album .film a:after,.gallerygrid a:after{content:"↗";position:absolute;right:9px;bottom:9px;border-radius:100%;background:#10291fe6;border:1px solid #c9ef9c88;color:#e4ffb9;display:grid;place-items:center;width:30px;height:30px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.album .film a:is(:hover,:focus-visible):after,.gallerygrid a:is(:hover,:focus-visible):after{opacity:1;transform:none}
+/* Modal is enhancement only; the original photo URLs remain navigable without JS. */
+#photo-viewer{padding:0;max-width:none;max-height:none;width:min(92vw,1000px);border:1px solid #5a796e;border-radius:17px;background:#0a201d;color:white;box-shadow:0 22px 100px #0008}
+#photo-viewer:not([open]){display:none}
+#photo-viewer::backdrop{background:#04100fed}
+.viewer-shell{padding:clamp(10px,1.6vw,23px)}
+.viewer-top,.viewer-bottom,.viewer-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.viewer-label{font:600 .68rem/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#c1e39e}
+.viewer-close,.viewer-nav button{background:#102d27;color:#e4ffc3;border:1px solid #58776a;min-height:44px}
+.viewer-close{gap:.45rem;font-size:.87rem;padding:0 .9rem}.viewer-close span{font:400 1.3rem var(--lab-sans)}
+.viewer-image{display:block;width:100%;height:60vh;height:min(62svh,58vw);min-height:130px;object-fit:contain;margin:.75rem 0;background:#061611}
+.viewer-caption{font-size:.92rem;color:#e2ece4}.viewer-nav{gap:.4rem}.viewer-nav button{min-width:44px;padding:5px;font-size:1.1rem}
+body.viewer-open{overflow:hidden}
+@media(max-width:750px){
+  .brand-lockup strong{font-size:2rem}.brand-lockup small{font-size:.52rem}.brand{gap:.4rem}
+  .hero-training-link{font-size:.87rem}.training-feature{grid-template-columns:1fr;gap:30px;width:min(90%,560px);padding-top:44px;padding-bottom:48px}
+  .training-index h3{font-size:clamp(35px,8.5vw,56px);margin:.8rem 0}.training-index h3 br{display:none}.training-index h3 br:after{content:" "}
+  .training-index h3 em{margin-left:.13em}.goal-list{margin:1.1rem 0 1rem}
+  #portal{height:158vh;height:158svh}.portal-art{width:min(105vw,68svh);top:41%}.portal-guide{bottom:6.5svh}
+  .portal-marks{top:5svh}.portal-guide p:not(.section-label){font-size:.93rem}
+  .viewer-image{height:min(60svh,100vw)}.viewer-caption{font-size:.84rem}
+}
+@media(max-height:520px) and (min-width:600px){.portal-art{width:66svh;top:41%}.portal-guide{bottom:8px;gap:.2rem}.portal-guide .section-label{display:none}.gate-actions a,.motion-control{min-height:34px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}#portal{height:max(460px,85svh)}.portal-stage{position:relative;height:100%;min-height:0}
+  .portal-art{transform:translate(-50%,-50%)}.portal-streams,.portal-glints,.portal-flecks{animation:none}
+  .portal-wash{display:none}.motion-control{display:none}.training-cta span,.album .film a:after,.gallerygrid a:after{transition:none}
+}
+
+/* Recolour cool light in the cover, without recolouring neutral fur or skin tones. */
+.color-defs{position:absolute;overflow:hidden;pointer-events:none}
+.hero img.art{filter:url(#portal-tint)}
+.hero-motes{pointer-events:none;z-index:-1}
+.hero-motes i{--x:31%;--y:28%;--d:0s;position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#e2ff81;box-shadow:0 0 9px 2px #adf83c85;opacity:.72}
+.hero-motes i:nth-child(2){--x:75%;--y:11%;--d:-3s;width:3px;height:3px}
+.hero-motes i:nth-child(3){--x:83%;--y:67%;--d:-4.5s}
+.hero-motes i:nth-child(4){--x:43%;--y:81%;--d:-1.3s;width:3px;height:3px}
+@media(prefers-reduced-motion:no-preference){
+ .hero-motes i{animation:lab-mote 7s var(--d) ease-in-out infinite alternate paused}
+ .hero.is-onscreen .hero-motes i{animation-play-state:running}
+ [data-manual-pause="true"] .hero .hero-motes i{animation-play-state:paused}
+}
+@keyframes lab-mote{from{transform:translate(-3px,5px);opacity:.5}to{transform:translate(5px,-6px);opacity:.95}}
