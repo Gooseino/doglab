@@ -121,11 +121,11 @@
   .orbit-stage[data-entrance="seed"] .orbit-window::after,
   .orbit-stage[data-entrance="seed"] .orbit-dial{opacity:0}
   .orbit-stage[data-entrance="seed"] .orbit-vortex{transform:scale(.078) rotate(-112deg)}
-  .orbit-stage[data-entrance="opening"] .orbit-depth i{animation:training-flight 1520ms .16s cubic-bezier(.58,.04,.74,.5) both}
-  .orbit-stage[data-entrance="opening"] .orbit-vortex{animation:training-bloom 1820ms cubic-bezier(.54,.02,.39,1) both}
-  .orbit-stage[data-entrance="opening"] .orbit-window::after{animation:training-shade 580ms 1620ms ease-out both}
-  .orbit-stage[data-entrance="opening"] .orbit-dial{animation:training-shade 660ms 1720ms ease-out both}
-  .orbit-stage[data-entrance="opening"] .poster-copy{animation:training-letterpress 350ms 2280ms cubic-bezier(.42,.12,.32,1) both}
+  .orbit-stage[data-entrance="opening"] .orbit-depth i{animation:training-flight 760ms .04s cubic-bezier(.58,.04,.74,.5) both}
+  .orbit-stage[data-entrance="opening"] .orbit-vortex{animation:training-bloom 810ms cubic-bezier(.54,.02,.39,1) both}
+  .orbit-stage[data-entrance="opening"] .orbit-window::after{animation:training-shade 370ms 455ms ease-out both}
+  .orbit-stage[data-entrance="opening"] .orbit-dial{animation:training-shade 430ms 520ms ease-out both}
+  .orbit-stage[data-entrance="opening"] .poster-copy{animation:training-letterpress 390ms 620ms cubic-bezier(.42,.12,.32,1) both}
 }
 @keyframes training-tide{to{transform:rotate(360deg)}}
 @keyframes training-flight{
