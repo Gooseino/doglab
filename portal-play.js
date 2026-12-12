@@ -103,6 +103,30 @@
     const p='translate3d('+t.x.toFixed(2)+'px,'+t.y.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+t.a.toFixed(2)+'deg)';
     if(p!==t.pose){t.pose=p;t.b.style.transform=p;}
   }
+  // Approximate each toy by a disc. Held toys stay under the pointer.
+  function collide(group){
+    const items=group.items;
+    for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+      const a=items[i],b=items[j];
+      if(!a.on||!b.on||!(a.mode==='fly'||b.mode==='fly'))continue;
+      const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+      const overlap=(Math.min(a.w,a.h)+Math.min(b.w,b.h))*.46-d;
+      if(overlap<=0)continue;
+      const nx=d?dx/d:1,ny=d?dy/d:0;
+      const ma=a.mode==='held'?0:1/(a.w*a.h),mb=b.mode==='held'?0:1/(b.w*b.h);
+      const closing=((ma?a.vx:0)-(mb?b.vx:0))*nx+((ma?a.vy:0)-(mb?b.vy:0))*ny;
+      if(closing<=0)continue;
+      for(const [t,weight] of [[a,-ma],[b,mb]]){
+        if(!weight)continue;
+        const ratio=weight/(ma+mb),impulse=1.65*closing*ratio;
+        t.x+=overlap*ratio*nx;t.y+=overlap*ratio*ny;
+        t.vx+=impulse*nx;t.vy+=impulse*ny;
+        t.va=clamp(t.va+impulse*.12,-145,145);
+        t.mode='fly';t.age=0;bound(t,true);paint(t);
+      }
+      if(closing>70)document.dispatchEvent(new Event('gear-impact'));
+    }
+  }
   function request(){if(!raf)raf=requestAnimationFrame(frame);}
   function refresh(){dirty=true;request();}
   function frame(now){
@@ -127,7 +151,9 @@
         if(Math.hypot(hx-t.x,hy-t.y)<1.2)t.mode='idle';
       }
       bound(t,false);paint(t);
-    }}
+    }
+    if(canAnimate)collide(g);
+    }
     if(awake){clock+=dt;request();}else last=0;
   }
   function local(t,e){const r=t.g.host.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}

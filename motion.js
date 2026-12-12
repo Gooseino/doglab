@@ -76,6 +76,8 @@
   canvas.className='infall'; canvas.setAttribute('aria-hidden','true');
   stage.prepend(canvas);
   const ctx=canvas.getContext('2d');
+  const art=$('.portal-art');
+  const stars=Array.from({length:420},(_,i)=>[(i*.754877666)%1,(i*.569840296)%1,.65+(i%5)*.24]);
   const seeds=Array.from({length:72},(_,i)=>[i*2.39996,(i*.618034)%1,1+(i%4)*.26]);
   let raf, visible=false, time=0, prev=0, previousY=scrollY, spin=0;
   function draw(now){
@@ -89,14 +91,39 @@
     spin+=delta*.09;
     const t=Number(stage.style.getPropertyValue('--travel'));
     if(delta)plane.style.setProperty('--spin',spin+'deg');
-    const lift=parseFloat(plane.style.getPropertyValue('--lift'))||0;
     ctx.clearRect(0,0,w,h);
-    ctx.save();ctx.translate(w/2,h/2-lift);
+    // The lens follows the rendered rim including scroll easing and parallax.
+    const box=art.getBoundingClientRect();
+    const cx=box.left+box.width/2,cy=box.top+box.height/2-stage.getBoundingClientRect().top;
+    const rim=art.offsetWidth*(parseFloat(plane.style.getPropertyValue('--lens'))||1)*.31;
+    ctx.save();ctx.translate(cx,cy);
+    const strength=Math.max(0,1-t*1.35);
+    // Inverse radial displacement and angular shear of a stationary star field.
+    if(strength>0){
+      const warp=(x,y)=>{
+        const d=Math.hypot(x,y);
+        const q=(d-rim)/Math.max(20,rim*.68);
+        const falloff=Math.exp(-q*q);
+        const a=Math.atan2(y,x)+falloff*(.48+.11*Math.sin(time*8));
+        const radius=d+falloff*rim*.22;
+        return [Math.cos(a)*radius,Math.sin(a)*radius];
+      };
+      ctx.strokeStyle='#a5efff';
+      for(const [u,v,size] of stars){
+        const x=u*w-cx,y=v*h-cy;
+        const d=Math.hypot(x,y);
+        if(d<rim*.85)continue;
+        const arc=Math.exp(-Math.pow((d-rim*1.32)/Math.max(rim*.55,12),2));
+        const start=warp(x,y),end=warp(x*(1+arc*.12),y*(1+arc*.12));
+        ctx.globalAlpha=strength*(.22+arc*.62);
+        ctx.lineWidth=size;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(...start);ctx.lineTo(end[0]+.35,end[1]+.35);ctx.stroke();
+      }
+    }
     for(const [angle,phase,speed] of seeds) {
       const p=1-(phase+time*speed)%1;
       const r=Math.min(w,h)*.07+Math.hypot(w,h)*.56*p*p;
       // Bend the star field near the moving edge of the portal.
-      const rim=Math.min(w*.35,h*.23)*.31*Math.exp(t*t*4);
       const bend=Math.exp(-Math.abs(r-rim)/Math.max(14,rim*.23));
       const a=angle+time*.55+(1-p)*.9+spin*.003+bend*.28;
       const length=1+Math.min(16,Math.abs(delta)*.24)*p;
@@ -150,41 +177,105 @@
     img.addEventListener('load',()=>{if(!still())img.animate([{opacity:0},{opacity:1}],{duration:350})},{once:true});
   });
 
-  // The hero has a small orbit around the native pointer. Keep touch and text selection clear.
+  // Use one overlay per visible surface. Native dialogs sit above the page.
   const orbit=document.createElement('span');
   orbit.className='pointer-orbit';orbit.setAttribute('aria-hidden','true');
-  hero.append(orbit);
+  const effects=new Set();
+  function flash(el,frames,duration,delay=0){
+    const anim=el.animate(frames,{duration,delay,fill:'both'});
+    effects.add(anim);
+    anim.oncancel=anim.onfinish=()=>{effects.delete(anim);el.remove()};
+  }
+  function hidePointer(){
+    orbit.remove();
+    effects.forEach(a=>a.cancel());
+  }
   let lastTrail=0;
-  hero.addEventListener('pointermove',e=>{
+  document.addEventListener('pointermove',e=>{
     if(still() || !fine.matches || e.pointerType!=='mouse')return;
-    const r=hero.getBoundingClientRect();
-    const x=e.clientX-r.left,y=e.clientY-r.top;
-    orbit.style.translate=x+'px '+y+'px';
-    if(e.timeStamp-lastTrail<55 || e.target.closest('a,button'))return;
+    const host=e.target.closest('dialog[open]')||document.body;
+    if(orbit.parentElement!==host)host.append(orbit);
+    orbit.style.translate=e.clientX+'px '+e.clientY+'px';
+    if(e.timeStamp-lastTrail<38 || effects.size>=22)return;
     lastTrail=e.timeStamp;
     const spark=document.createElement('i');
-    spark.className='stardust'; spark.style.left=x+'px';spark.style.top=y+'px';
-    hero.append(spark);
-    const fade=spark.animate([{opacity:.8},{opacity:0,translate:'0 12px',scale:.2}],{duration:380});
-    fade.onfinish=()=>spark.remove();
+    spark.className='stardust'; spark.style.left=e.clientX+'px';spark.style.top=e.clientY+'px';
+    spark.setAttribute('aria-hidden','true');
+    host.append(spark);
+    flash(spark,[{opacity:.9},{opacity:0,translate:'0 10px',scale:.2}],410);
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',hidePointer);
+  window.addEventListener('blur',hidePointer);
+  reduced.addEventListener('change',hidePointer);
+  document.addEventListener('keydown',e=>{if(e.key==='Tab')orbit.remove()});
+  all('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains(orbit))orbit.remove()}));
+
+  // Keep the link's hit area stable while its photograph follows the pointer.
+  all('.orbit-shot,.film a,.gallerygrid a,.arrival-photo a').forEach(link=>{
+    const photo=link.querySelector('.orbit-print')||link.querySelector('img');
+    if(!photo)return;
+    photo.classList.add('magnetic');
+    link.addEventListener('pointermove',e=>{
+      if(still()||!fine.matches||e.pointerType!=='mouse')return;
+      const r=link.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      photo.style.translate=x*Math.min(18,r.width*.08)+'px '+y*Math.min(16,r.height*.08)+'px';
+    });
+    const reset=()=>photo.style.removeProperty('translate');
+    link.addEventListener('pointerleave',reset);
+    reduced.addEventListener('change',reset);
   });
-  const brand=$('.brand');
+
+  // Reveal content once, without transforming sticky parents or hiding anchors.
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const el=entry.target;
+      reveal.unobserve(el);
+      if(still() || el.matches(':focus-within'))continue;
+      const offset=el.querySelector('button,a,input,summary')?'0 0':'0 24px';
+      const animation=el.animate([{opacity:.18,translate:offset},{opacity:1,translate:'0 0'}],
+        {duration:540,easing:'cubic-bezier(.18,.78,.28,1)'});
+      const cancel=()=>animation.cancel();
+      el.addEventListener('focusin',cancel);
+      reduced.addEventListener('change',cancel);
+      animation.onfinish=animation.oncancel=()=>{
+        el.removeEventListener('focusin',cancel);
+        reduced.removeEventListener('change',cancel);
+      };
+    }
+  },{rootMargin:'0px 0px -5% 0px'});
+  all('.training-index,#services>h2,.filters,.gallery-heading,.groom-case,.album,.gallerygrid,#contacts>h2,.contact,.last-call').forEach(el=>reveal.observe(el));
+
+  const pawIcon=document.createElement('span');
+  pawIcon.className='paw';pawIcon.setAttribute('aria-hidden','true');
+  pawIcon.innerHTML='<svg viewBox="0 0 32 32" fill="currentColor"><ellipse cx="6" cy="13" rx="3" ry="4"/><ellipse cx="12" cy="7" rx="3" ry="4"/><ellipse cx="20" cy="7" rx="3" ry="4"/><ellipse cx="26" cy="13" rx="3" ry="4"/><path d="M7 23Q16 6 25 23Q28 31 16 27Q4 31 7 23"/></svg>';
+  function print(host,x,y,angle,delay,large=false){
+    const paw=pawIcon.cloneNode(true);
+    paw.style.cssText='left:'+x+'px;top:'+y+'px;rotate:'+angle+'deg;width:'+(large?33:18)+'px';
+    host.append(paw);
+    flash(paw,[{opacity:0,scale:.55},{opacity:1,scale:1,offset:.21},{opacity:0,scale:.95}],large?1250:690,delay);
+  }
   let hits=0,timeout;
-  brand.addEventListener('click',()=>{
+  $('.brand').addEventListener('click',()=>{
     if(still())return;
     clearTimeout(timeout);
     timeout=setTimeout(()=>{hits=0},1700);
     if(++hits!==3)return;
     hits=0;
-    for(let i=0;i<6;i++){
-      const paw=document.createElement('span');
-      paw.className='paw';paw.setAttribute('aria-hidden','true');
-      paw.style.left=10+i*13+'%';paw.style.top=(i%2?70:60)+'%';
-      paw.innerHTML='<svg viewBox="0 0 32 32" fill="currentColor"><ellipse cx="6" cy="13" rx="3" ry="4"/><ellipse cx="12" cy="7" rx="3" ry="4"/><ellipse cx="20" cy="7" rx="3" ry="4"/><ellipse cx="26" cy="13" rx="3" ry="4"/><path d="M7 23Q16 6 25 23Q28 31 16 27Q4 31 7 23"/></svg>';
-      hero.append(paw);
-      paw.animate([{opacity:0},{opacity:1,offset:.26},{opacity:0}],{duration:920,delay:i*120,fill:'both'}).onfinish=()=>paw.remove();
+    for(let i=0;i<8;i++){
+      print(document.body,innerWidth*(.1+.112*i),innerHeight*(.68-.05*i+(i%2?.04:0)),55,i*125,true);
     }
+    chime('secret');
   });
+  document.addEventListener('click',e=>{
+    if(still() || !e.target.closest('.hero-actions .primary,.filters button,.training-cta,.rate-book,.realm-token,.last-call a,.orbit-open'))return;
+    const rect=e.target.closest('a,button').getBoundingClientRect();
+    const x=rect.left+rect.width/2,y=rect.top;
+    const dir=x>innerWidth-80?-1:1;
+    for(let i=0;i<3;i++)print(document.body,x+dir*(i*16+6),y+(y<88?1:-1)*(i*14+16),dir*(y<88?135:42),i*85);
+  });
+
   const symbols=[
     'M5 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6Zm0 14a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM7 7l14 13M7 17 21 4',
     'M3 19h18M5 19V9h14v10M5 13h14M4 5h2m12 0h2',
@@ -216,12 +307,25 @@
     sound.setAttribute('aria-pressed',String(on));
     sound.textContent=on?'Звук включён':'Звук выключен';
   };
+  let lastSound=-Infinity;
+  function chime(kind){
+    if(!audio || sound.getAttribute('aria-pressed')!=='true')return;
+    const now=audio.currentTime;
+    if(kind!=='secret' && now-lastSound<.07)return;
+    lastSound=now;
+    const notes=kind==='secret'?[392,494,587,784]:kind==='gear'?[155]:kind==='photo'?[540]:[360];
+    notes.forEach((hz,i)=>{
+      const start=now+i*.105, tone=audio.createOscillator(), gain=audio.createGain();
+      tone.frequency.setValueAtTime(hz,start);
+      tone.frequency.exponentialRampToValueAtTime(kind==='gear'?76:kind==='secret'?hz:kind==='photo'?410:720,start+.13);
+      gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.025,start+.015);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.18);
+      tone.connect(gain).connect(audio.destination);tone.start(start);tone.stop(start+.19);
+    });
+  }
+  document.addEventListener('gear-impact',()=>chime('gear'));
   document.addEventListener('click',e=>{
-    if(!audio || sound.getAttribute('aria-pressed')!=='true' || !e.target.closest('.portal-action'))return;
-    const tone=audio.createOscillator(), gain=audio.createGain(), now=audio.currentTime;
-    tone.frequency.setValueAtTime(360,now);tone.frequency.exponentialRampToValueAtTime(740,now+.14);
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.027,now+.018);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+.18);
-    tone.connect(gain).connect(audio.destination);tone.start();tone.stop(now+.19);
+    if(e.target.closest('.film a,.gallerygrid a,.orbit-shot,.viewer-nav,.pair-zoom'))chime('photo');
+    else if(e.target.closest('.portal-action'))chime('button');
   });
 })();
