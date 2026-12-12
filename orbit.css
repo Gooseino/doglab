@@ -1,0 +1,88 @@
+/* Opening alone: the original, painted foreground and outside of the aperture remain still.
+   The energy follows two distinct curves behind the dog, not a spin on the illustration. */
+.hero .hero-motes{display:none}
+.opening-flow{pointer-events:none}
+.current-glow,.current-strand{stroke-dashoffset:230}
+.current-under{stroke-dashoffset:-240}
+.opening-pause{position:absolute;z-index:2;right:clamp(12px,2.1vw,38px);bottom:clamp(10px,1.8vw,28px);min-height:44px;color:#dcf4ff;background:#061e30dd;border-color:#446c7b;font-size:.73rem}
+@media(max-width:750px){.opening-pause{bottom:auto;top:10px;right:10px;min-height:44px;font-size:.66rem;padding:5px 10px;background:#082238db}}
+@media(prefers-reduced-motion:no-preference){
+ .opening-flow :is(.current-glow,.current-strand){animation:opening-stream 13s linear infinite paused}
+ .opening-flow .current-under{animation:opening-cross 17s linear infinite paused}
+ .hero.is-onscreen .opening-flow use{animation-play-state:running}
+ [data-manual-pause="true"] .hero .opening-flow use,
+ [data-page-hidden="true"] .hero .opening-flow use{animation-play-state:paused}
+}
+@keyframes opening-stream{from{stroke-dashoffset:230}to{stroke-dashoffset:-770}}
+@keyframes opening-cross{from{stroke-dashoffset:-240}to{stroke-dashoffset:760}}
+
+/* Upright, documentary photo prints travel around a stationary typeset panel.
+   The no-script composition keeps four actual image links in the four corners. */
+.orbit-book{padding:clamp(6px,1.65cqi,12px);background:linear-gradient(145deg,#12344c,#041726 57%,#0d2d45);border-color:#4285a0}
+.orbit-book .poster-ledger{margin:4px 6px 9px;font-size:clamp(8px,1.72cqi,10px);letter-spacing:.13em}
+.orbit-stage{position:relative;isolation:isolate;width:100%;height:clamp(520px,132cqi,798px);overflow:hidden;border:1px solid #2e607b;border-radius:clamp(8px,2cqi,15px);
+ background:radial-gradient(ellipse at 9% 12%,#10628a61,transparent 28%),radial-gradient(ellipse at 97% 83%,#0d609868,transparent 34%),radial-gradient(ellipse at 54% 46%,#0c273e 0,#061b30 49%,#092a40 82%,#0c324a)}
+.orbit-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.29;
+ background-image:radial-gradient(1px 1px at 10% 12%,#ccf4ff 95%,transparent),radial-gradient(1px 1px at 80% 47%,#69ceff 90%,transparent),radial-gradient(1px 1px at 57% 92%,#75c6e7 90%,transparent);background-size:49px 43px,79px 71px,107px 91px;
+ mask-image:radial-gradient(ellipse at center,transparent 17%,#000 85%)}
+.orbit-dial{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.orbit-book .poster-copy{position:absolute;z-index:1;left:50%;right:auto;top:50%;width:59%;padding:0;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:#f1faff;cursor:auto;text-shadow:0 2px 6px #051523}
+.orbit-book .poster-copy h2{color:#f4fcff;font:740 clamp(23px,6.1cqi,42px)/1.02 var(--lab-sans);letter-spacing:-.047em;margin:0 auto .19em;text-wrap:balance}
+.orbit-book .poster-signature{display:block;color:#9beaff;font:400 1.35em/.83 var(--lab-hand);letter-spacing:-.05em;margin:.07em auto .19em;text-shadow:0 0 16px #59c7ff40}
+.orbit-book .poster-intro{max-width:100%;font:630 clamp(13px,3.35cqi,19px)/1.24 var(--lab-sans);color:#eaf7ff;margin:0 auto .74em;text-wrap:balance}
+.orbit-book .poster-lines{font:500 clamp(12px,2.85cqi,16px)/1.38 var(--lab-sans);color:#c6e0ee;list-style:none;padding:0;margin:0}
+.orbit-book .poster-outro{max-width:100%;font:650 clamp(12px,2.95cqi,17px)/1.24 var(--lab-sans);color:#92e7ff;margin:.8em auto 0;text-wrap:balance}
+.orbit-photos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.orbit-shot{--sx:25%;--sy:18%;--cw:29%;--ch:26%;--lean:-4deg;position:absolute;left:var(--sx);top:var(--sy);width:var(--cw);height:var(--ch);transform:translate(-50%,-50%);z-index:1;display:block;touch-action:manipulation;pointer-events:auto;
+ -webkit-tap-highlight-color:transparent;outline:0}
+.orbit-shot.shot-2{--sx:75%;--lean:4deg}.orbit-shot.shot-3{--sx:75%;--sy:82%;--lean:-3deg}.orbit-shot.shot-4{--sy:82%;--lean:4deg}
+.orbit-print{--shape:polygon(4% 0,100% 6%,93% 100%,0 91%);position:absolute;inset:0;display:block;transform:rotate(var(--lean));filter:drop-shadow(0 0 2px #6cecfa) drop-shadow(0 2px 5px #009bdc9c);transition:transform .19s ease-out,filter .19s ease-out}
+.shot-2 .orbit-print,.shot-4 .orbit-print{--shape:polygon(0 7%,94% 0,100% 91%,6% 100%)}
+.orbit-mat{position:absolute;inset:0;display:block;clip-path:var(--shape);background:linear-gradient(130deg,#d4ffff,#45ddff 30%,#66bffe 58%,#b1faff);padding:2px}
+.orbit-mat:after{content:"";pointer-events:none;position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#031528a6);clip-path:var(--shape)}
+.orbit-mat img{display:block;width:100%;height:100%;object-fit:cover;clip-path:var(--shape);background:#0b3047;object-position:50% 39%}
+.shot-2 .orbit-mat img{object-position:53% 37%}.shot-3 .orbit-mat img{object-position:53% 40%}.shot-4 .orbit-mat img{object-position:50% 43%}
+.orbit-number{z-index:1;position:absolute;right:11%;bottom:6%;color:white;text-shadow:0 1px 4px #071928;font:650 clamp(8px,1.75cqi,11px)/1 ui-monospace,monospace;letter-spacing:.06em}
+.orbit-shot:focus-visible{z-index:4}.orbit-shot:focus-visible .orbit-print{transform:rotate(0) scale(1.13);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px #47dfff)}
+@media(hover:hover) and (pointer:fine){.orbit-shot:hover{z-index:4}.orbit-shot:hover .orbit-print{transform:rotate(0) scale(1.14);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px #57d9ff)}}
+.orbit-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 3px 0}
+.orbit-foot p{color:#b4d7e8;font:500 clamp(11px,2.3cqi,13px)/1.25 var(--lab-sans);text-wrap:pretty;max-width:28ch}
+.orbit-pause{flex:none;padding:7px 10px;min-height:44px;border:1px solid #427e98;color:#d0f4ff;background:#0a2b3f;font:620 clamp(10px,2.2cqi,12px)/1.1 var(--lab-sans)}
+@media(min-width:751px) and (max-width:960px){.training-feature{gap:clamp(22px,3.9vw,38px);grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}}
+@media(max-width:350px){.orbit-book .poster-copy{width:60%}.orbit-stage{height:530px}}
+@media(prefers-reduced-motion:reduce){.opening-flow use,.orbit-print{animation:none!important;transition:none!important}}
+[data-manual-pause="true"] .orbit-print{transition:none}
+
+/* An animated light pass gives the original, painted streams depth without moving the
+   outside sky, dog, glasses, pocket pen, blue comb or collar. */
+.opening-tide{transform-origin:898px 485px}
+@media(prefers-reduced-motion:no-preference){
+ .opening-tide{animation:opening-billow 16s linear infinite paused}
+ .hero.is-onscreen .opening-tide{animation-play-state:running}
+ [data-manual-pause="true"] .hero .opening-tide,[data-page-hidden="true"] .hero .opening-tide{animation-play-state:paused}
+}
+@keyframes opening-billow{from{transform:rotate(-33deg)}to{transform:rotate(327deg)}}
+/* The hair in the standing shot is right at the top of the original frame. Give it
+   room instead of centre-cropping the top of the head. */
+.shot-1 .orbit-mat img{object-fit:contain;object-position:50% 75%;box-sizing:border-box;padding-top:4%;background:#102b3c}
+
+/* Seven approved prints, all live on one route. The navigation below the
+   piece stays still, so no visitor has to aim at a moving photograph. */
+.orbit-foot{margin:8px 3px 1px}
+.orbit-pick{display:flex;align-items:center;gap:8px;min-width:0}
+.orbit-pick p{font-size:clamp(10px,2.1cqi,12px);max-width:16ch}
+.orbit-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 11px;background:#a2e8fd;border:1px solid #b2f3ff;border-radius:22px;color:#0a2b3c;font:720 clamp(11px,2.25cqi,13px)/1.13 var(--lab-sans);white-space:nowrap;cursor:pointer}
+.orbit-open[hidden]{display:none}
+.orbit-open:is(:hover,:focus-visible){color:#071b2c;background:#d3f7ff}
+.orbit-mat img,.shot-1 .orbit-mat img{object-fit:contain;object-position:center;background:#08263a;box-sizing:border-box;padding:0}
+.shot-1 .orbit-print,.shot-3 .orbit-print,.shot-7 .orbit-print{--lean:-3deg}
+.shot-2 .orbit-print,.shot-4 .orbit-print,.shot-6 .orbit-print{--lean:3deg}
+.shot-5 .orbit-print{--lean:-2deg}
+.shot-2 .orbit-mat img,.shot-3 .orbit-mat img,.shot-4 .orbit-mat img{object-position:center}
+.shot-4 .orbit-mat img{padding:3% 0}
+.orbit-stage:not([data-enhanced]){height:auto;min-height:0;padding:16px 8px 9px}
+.orbit-stage:not([data-enhanced]) .orbit-dial{display:none}
+.orbit-stage:not([data-enhanced]) .poster-copy{position:relative;inset:auto;transform:none;width:min(87%,25rem);margin:8px auto 18px}
+.orbit-stage:not([data-enhanced]) .orbit-photos{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;pointer-events:auto}
+.orbit-stage:not([data-enhanced]) .orbit-shot{position:relative;inset:auto;transform:none;width:100%;height:auto;aspect-ratio:.86;min-height:44px}
+@container(max-width:440px){.orbit-pick p{display:none}}

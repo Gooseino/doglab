@@ -8,7 +8,7 @@ function select(index, direction) {
   panels[selected].hidden = true;
   panels[next].hidden = false;
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === next)));
-  if (!reduced.matches && document.documentElement.dataset.manualPause !== 'true' && panels[next].animate) panels[next].animate(
+  if (direction && !reduced.matches && document.documentElement.dataset.manualPause !== 'true' && panels[next].animate) panels[next].animate(
     [{transform: 'translateX(' + (-direction * 100) + '%)'}, {transform: 'translateX(0)'}],
     {duration: 420, easing: 'cubic-bezier(.2,.7,.25,1)'}
   );
@@ -42,6 +42,56 @@ document.querySelectorAll('.album').forEach(album => {
     strip.scrollBy({left: (i ? 1 : -1) * (strip.firstElementChild.offsetWidth + 18), behavior: reduced.matches || document.documentElement.dataset.manualPause === 'true' ? 'instant' : 'smooth'});
   });
 });
+
+/* Real chapter links: prepare hidden price panels before native fragment navigation.
+   The same URLs work on reload, copy/open-in-new-tab and browser back/forward. */
+const ribbon = document.querySelector('.ribbon');
+const ribbonTrack = ribbon.querySelector('.ribbon-track');
+const ribbonSet = ribbonTrack.firstElementChild;
+const panelForRoute = hash => panels.findIndex(panel => '#' + panel.id === hash);
+function revealRoute(hash) {
+  const idx = panelForRoute(hash);
+  if (idx === -1) return false;
+  const wasHidden = panels[idx].hidden;
+  select(idx, 0);
+  return wasHidden;
+}
+ribbon.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey)
+    revealRoute(link.hash);
+});
+function restoreRoute() {
+  const hash = location.hash;
+  if (revealRoute(hash)) requestAnimationFrame(() => {
+    if (location.hash === hash) document.getElementById(hash.slice(1))?.scrollIntoView({block:'start', behavior:'instant'});
+  });
+}
+addEventListener('hashchange',restoreRoute);
+addEventListener('pageshow',restoreRoute);
+restoreRoute();
+
+/* The source set stays in the normal tab order. Only decorative copies repeat;
+   each visible word is still a native link, including touch and context menus. */
+ribbon.dataset.flow = '';
+function fitRibbon() {
+  const w = ribbonSet.getBoundingClientRect().width;
+  if (!w) return;
+  ribbon.style.setProperty('--ribbon-travel', -w+'px');
+  const copies = Math.max(2, Math.ceil(ribbon.clientWidth/w)+2);
+  while (ribbonTrack.children.length < copies) {
+    const copy = ribbonSet.cloneNode(true);
+    copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+    ribbonTrack.append(copy);
+  }
+  while (ribbonTrack.children.length > copies) ribbonTrack.lastElementChild.remove();
+}
+fitRibbon();
+if ('ResizeObserver' in window) {
+  const ro = new ResizeObserver(fitRibbon); ro.observe(ribbon); ro.observe(ribbonSet);
+} else { addEventListener('resize',fitRibbon); }
+if (document.fonts) document.fonts.ready.then(fitRibbon);
 
 /* Choosing the training programme reveals its existing price panel before the anchor scroll. */
 document.querySelectorAll('[data-open-category]').forEach(link => {
@@ -161,47 +211,105 @@ if(big&&typeof big.showModal==='function'){
  });
 }
 
-/* Keep the four natural source photos and their order independent of the current
- * thumbnail arrangement. The three thumbnail slots stay operable with a keyboard. */
-const portrait=document.querySelector('.portrait-book');
-const major=portrait.querySelector('.training-main-photo');
-const smaller=[...portrait.querySelectorAll('.training-thumb')];
+/* Original files, in a stable reading order, whether or not motion is running. */
+const orbit=document.querySelector('.orbit-stage');
+const orbitCards=[...orbit.querySelectorAll('.orbit-shot')];
 function photoFrom(link){
   const picture=link.querySelector('img');
-  return {href:link.href,src:picture.getAttribute('src'),alt:picture.alt,
-    width:picture.getAttribute('width'),height:picture.getAttribute('height'),
-    title:link.dataset.photoTitle||'',order:Number(link.dataset.photoOrder)||0};
+  return {href:link.href,alt:picture.alt,title:link.dataset.photoTitle||''};
 }
-const trainingPhotos=[major,...smaller].map(photoFrom).sort((a,b)=>a.order-b.order);
-let featured=0;
-function paintShot(link,rec,isMain){
-  const img=link.querySelector('img');
-  link.href=rec.src;
-  link.dataset.photoOrder=String(rec.order);
-  link.dataset.photoTitle=rec.title;
-  link.setAttribute('aria-label',(isMain?'Увеличить':'Показать')+' кадр '+rec.order+' из '+trainingPhotos.length+': '+rec.title);
-  img.setAttribute('width',rec.width);img.setAttribute('height',rec.height);
-  img.alt=rec.alt;img.src=rec.src;
-  if(!isMain)link.querySelector('span').textContent=rec.title;
-}
+const trainingPhotos=orbitCards.map(photoFrom);
 function primaryClick(event){
   return !event.defaultPrevented && event.button===0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }
-smaller.forEach(link=>{
-  link.setAttribute('role','button');
-  link.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();link.click();}});
-  link.addEventListener('click',event=>{
-    if(!primaryClick(event))return;
-    event.preventDefault();
-    const previous=featured;
-    featured=Number(link.dataset.photoOrder)-1;
-    paintShot(major,trainingPhotos[featured],true);
-    paintShot(link,trainingPhotos[previous],false);
-    portrait.querySelector('.shot-status span').textContent='Кадр '+(featured+1)+' из '+trainingPhotos.length;
-    portrait.querySelector('.shot-status strong').textContent=trainingPhotos[featured].title;
+/* The tracks stay upright around a protected central typesetting area. Larger at the
+   top/bottom, compact along the sides; only seven composited transforms change per frame.
+   The same stage remains fully clickable in no-script and reduced-motion layouts. */
+(() => {
+  orbit.dataset.enhanced='true';
+  const centre=orbit.querySelector('.poster-copy');
+  let phase=0,raf=0,previous=0,onscreen=false,over=null,pressed=false,focused=false;
+  let W=0,H=0,copyW=0,copyH=0,maxW=0,maxH=0;
+  const smooth=t=>(t=Math.min(1,Math.max(0,t)),t*t*(3-2*t));
+  const held=()=>!!over||pressed||focused||document.querySelector('#photo-viewer').open;
+  let track=[],length=0;
+  // Build once per resize. Even spacing in travelled pixels, rather than equal
+  // angles around a tall rectangle, stops seven prints bunching at its corners.
+  function buildTrack(){
+    track=[];length=0;
+    const margin=Math.max(5,Math.min(11,W*.016)),aspect=maxH/maxW,steps=400;
+    for(let i=0;i<=steps;i++){
+      const theta=(-.75+2*i/steps)*Math.PI,c=Math.cos(theta),s=Math.sin(theta);
+      const norm=Math.pow(Math.pow(Math.abs(c),8)+Math.pow(Math.abs(s),8),1/8);
+      const x=c/norm,y=s/norm,ax=Math.abs(x),ay=Math.abs(y);
+      const small=Math.max(44,W*.15),desired=small+(maxW-small)*smooth((ay-.38)/.55);
+      const fitX=(ax*(W/2-margin)-copyW/2-3)/(ax*.5+.618);
+      const fitY=(ay*(H/2-margin)-copyH/2-4)/((ay*.5+.62)*aspect);
+      const w=Math.max(44,Math.min(desired,Math.max(fitX,fitY))),h=w*aspect;
+      const X=W/2+x*(W/2-w/2-margin),Y=H/2+y*(H/2-h/2-margin);
+      if(track.length){const prev=track[track.length-1];length+=Math.hypot(X-prev.x,Y-prev.y);}
+      track.push({x:X,y:Y,w,d:length});
+    }
+  }
+  function at(fraction){
+    const target=((fraction%1)+1)%1*length;
+    let lo=0,hi=track.length-1;
+    while(hi-lo>1){const mid=(lo+hi)>>1;if(track[mid].d>target)hi=mid;else lo=mid;}
+    const A=track[lo],B=track[hi],t=(target-A.d)/Math.max(.00001,B.d-A.d);
+    return {x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t,w:A.w+(B.w-A.w)*t,fit:1};
+  }
+  function paint(){
+    if(!W||!H||!length)return;
+    const aspect=maxH/maxW,poses=orbitCards.map((_,j)=>at(phase+j/orbitCards.length));
+    // Reserve room for the enlarged hover as well. Text stays untouched and all
+    // seven subjects remain simultaneously addressable, even at 320px.
+    for(let i=0;i<poses.length;i++)for(let j=i+1;j<poses.length;j++){
+      const a=poses[i],b=poses[j],sum=a.w+b.w;
+      const fit=Math.max((Math.abs(a.x-b.x)-4)/(.621*sum),(Math.abs(a.y-b.y)-4)/(.621*sum*aspect));
+      a.fit=Math.min(a.fit,fit);b.fit=Math.min(b.fit,fit);
+    }
+    poses.forEach(({x,y,w,fit},i)=>{
+      const width=Math.max(44,w*Math.min(1,fit));
+      orbitCards[i].style.transform='translate3d('+(x-maxW/2).toFixed(2)+'px,'+(y-maxH/2).toFixed(2)+'px,0) scale('+(width/maxW).toFixed(6)+')';
+    });
+  }
+  function size(){
+    W=orbit.clientWidth;H=orbit.clientHeight;copyW=centre.offsetWidth;copyH=centre.offsetHeight;
+    maxW=W*.362;maxH=maxW*1.16;buildTrack();
+    orbitCards.forEach(a=>{a.style.left='0';a.style.top='0';a.style.setProperty('--cw',maxW+'px');a.style.setProperty('--ch',maxH+'px');});
+    paint();
+  }
+  function tick(now){
+    if(previous)phase=(phase+Math.min(90,Math.max(0,now-previous))/52000)%1;
+    previous=now;paint();raf=requestAnimationFrame(tick);
+  }
+  function sync(){
+    const moving=onscreen&&!held()&&!reduced.matches&&!paused&&!document.hidden;
+    orbit.dataset.moving=String(moving);
+    if(moving&&!raf){previous=0;raf=requestAnimationFrame(tick);}
+    if(!moving&&raf){cancelAnimationFrame(raf);raf=0;previous=0;}
+  }
+  orbitCards.forEach(a=>{
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'||(e.pointerType==='pen'&&!e.buttons)){over=a;sync();}});
+    a.addEventListener('pointerleave',()=>{if(over===a)over=null;sync();});
+    a.addEventListener('pointerdown',()=>{pressed=true;sync();});
+    a.addEventListener('focus',()=>{focused=a.matches(':focus-visible');sync();});
+    a.addEventListener('blur',()=>{focused=false;sync();});
+    a.addEventListener('keydown',e=>{focused=true;sync();if(e.key===' '){e.preventDefault();a.click();}});
   });
-});
-
+  const release=()=>{pressed=false;sync();};
+  addEventListener('pointerup',release,{passive:true});addEventListener('pointercancel',release,{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;sync();}).observe(orbit);
+  else onscreen=true;
+  if('ResizeObserver' in window){const ro=new ResizeObserver(size);ro.observe(orbit);ro.observe(centre);}
+  addEventListener('resize',size,{passive:true});
+  document.fonts?.ready.then(size);
+  const galleryDialog=document.querySelector('#photo-viewer');
+  galleryDialog.addEventListener('close',()=>requestAnimationFrame(sync));
+  if('MutationObserver' in window)new MutationObserver(sync).observe(galleryDialog,{attributes:true,attributeFilter:['open']});
+  reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',()=>{html.dataset.pageHidden=String(document.hidden);sync();});
+  motions.forEach(button=>button.addEventListener('click',sync));size();sync();
+})();
 /* The enlarged photo keeps the original album order; a contact thumbnail also
  * enlarges without opening the map or any external service. No-JS links stay real. */
 const viewer=document.querySelector('#photo-viewer');
@@ -219,10 +327,13 @@ if(viewer && typeof viewer.showModal==='function'){
     group=photos;trigger=link;viewer.dataset.world=world;show(initial);
     viewer.showModal();document.body.classList.add('viewer-open');
   }
-  major.addEventListener('click',event=>{
+  const allTraining=document.querySelector('.orbit-open');
+  allTraining.hidden=false;
+  allTraining.addEventListener('click',()=>openView(allTraining,trainingPhotos,0,'blue'));
+  orbitCards.forEach((link,i)=>link.addEventListener('click',event=>{
     if(!primaryClick(event))return;
-    event.preventDefault();openView(major,trainingPhotos,featured,'blue');
-  });
+    event.preventDefault();openView(link,trainingPhotos,i,'blue');
+  }));
   document.querySelectorAll('.film,.gallerygrid,.arrival-photo').forEach(album=>{
     album.addEventListener('click',event=>{
       const link=event.target.closest('a[href]');
