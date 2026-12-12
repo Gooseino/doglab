@@ -31,6 +31,7 @@
     const fast = el.matches('.arrow,[data-pair-step],.viewer-nav button,.album-head button');
     const duration = fast ? 240 : el.matches('nav a,summary,[data-index]') ? 410 : 620;
     const size = Math.min(56, Math.max(30, Math.min(box.width, box.height) * 1.15));
+    el.classList.add('folding');
     const ink = document.createElement('span');
     ink.className = 'action-vortex';
     ink.setAttribute('aria-hidden', 'true');
@@ -67,6 +68,7 @@
       {opacity:0}
     ], options);
     function finish() {
+      el.classList.remove('folding');
       cancelAnimationFrame(frame);
       ink.remove();
       running.delete(el);

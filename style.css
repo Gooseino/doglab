@@ -20,8 +20,8 @@ header{background:#031728;border-bottom:1px solid #193b55;position:relative;z-in
 .art{position:absolute;right:0;top:0;width:74%;height:100%;object-fit:cover;object-position:55% 41%;z-index:-2}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#021428 14%,#021428fa 28%,#0214289c 44%,transparent 63%),linear-gradient(0deg,#0314268a,transparent 23%)}
 .hero-inner{padding:clamp(64px,6.6vw,112px) 0 clamp(80px,7vw,125px)}
-.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 17px;font:700 12px/1.25 "Courier New",monospace;text-transform:uppercase;letter-spacing:.13em;color:#d4eefe}
-.spark{display:inline-grid;place-items:center;background:var(--cyan);color:#023255;border-radius:5px;width:22px;height:22px;font:800 19px/1 Arial;box-shadow:0 0 14px #2bcfff48}
+
+
 h1,h2,h3,p{margin:0}h1,h2{line-height:.98}h1{font-size:clamp(64px,6.7vw,116px);transform:rotate(-2deg);transform-origin:left center}
 em{color:var(--cyan)}.intro{max-width:380px;color:#e3f0fa;font-size:clamp(18px,1.4vw,22px);margin:23px 0}
 .actions,.filters{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
@@ -79,7 +79,7 @@ em{color:var(--cyan)}.intro{max-width:380px;color:#e3f0fa;font-size:clamp(18px,1
 @media(max-width:750px){
 .bar,.hero-inner,.content,footer{width:90%}.bar{min-height:72px;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;padding:10px 0 8px}.brand{font-size:25px}.brand img{width:31px;height:31px;margin-right:7px}.book{min-height:35px;padding:0 13px}nav{order:3;flex:0 0 100%;gap:18px;margin:4px 0 0}nav a{font-size:13px}
 .hero-inner{padding:clamp(225px,65vw,410px) 0 38px}.art{width:100%;height:clamp(272px,80vw,480px);object-position:55% 42%}.hero:after{background:linear-gradient(0deg,#021428 13%,transparent 40%),linear-gradient(to bottom,transparent clamp(180px,54vw,355px),#021428 clamp(275px,80vw,480px))}
-.hero .eyebrow{margin-bottom:12px;font-size:10px}.hero h1{font-size:clamp(44px,11.3vw,78px)}.intro{margin:16px 0 19px;font-size:16px;max-width:330px}.actions{gap:9px}.button{padding:12px 15px}
+.hero h1{font-size:clamp(44px,11.3vw,78px)}.intro{margin:16px 0 19px;font-size:16px;max-width:330px}.actions{gap:9px}.button{padding:12px 15px}
 .filters{gap:7px}.filters button{padding:10px 12px;font-size:14px}.care,.courses{grid-template-columns:1fr}.row{align-items:flex-start;font-size:14px}.arrow{top:-68px;height:44px;width:44px;background:#08243a;border:1px solid var(--line)}.prev{left:auto;right:50px}.next{right:0;left:auto}.arrow:before{width:14px;height:14px}.filters{margin-bottom:78px}.panel h3{font-size:20px}.film a{flex-basis:72%}.album-head h3{font-size:17px}.gallerygrid{grid-template-columns:repeat(2,1fr);gap:12px}.contact{grid-template-columns:1fr}.album{margin:22px 0 32px}
 }
 @media(min-width:751px) and (max-width:900px){.arrow{width:38px}}
