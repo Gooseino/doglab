@@ -46,7 +46,6 @@ footer{position:relative;z-index:1;margin-block-start:calc(0px - var(--realm-foo
 .after.play-ready .gear-pocket svg{visibility:hidden}
 @media(max-width:750px){
  .after.play-ready .gear-pocket{display:block!important;pointer-events:none}
- .after.play-ready .gallery-heading{grid-template-rows:auto minmax(49px,auto)}
  .after .realm-vortex,.portal-wash .realm-vortex{width:max(156vw,120svh);opacity:.42}
  .play-note{margin-top:-3px;margin-bottom:12px;font-size:.73rem}
 }

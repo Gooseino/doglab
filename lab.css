@@ -56,8 +56,8 @@ body,button,.button,.book{font-family:var(--lab-sans)}
 .portal-guide h2{font-size:clamp(30px,min(4.4vw,6.8vh),64px);line-height:1.02;margin:0}
 .portal-guide p:not(.section-label){color:#e0e9e1;line-height:1.32;margin:0;text-wrap:balance}
 .gate-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:.25rem}
-.gate-actions a,.motion-control{min-height:42px;border-radius:99px;background:#08282bdb;padding:.5rem .95rem;color:#efffea;border:1px solid #84aa81;text-decoration:none;font:600 .85rem/1.2 var(--lab-sans);display:inline-flex;align-items:center;gap:.45rem}
-.gate-actions a:hover,.motion-control:hover{background:#1b3f36;color:white}
+.gate-actions a{min-height:42px;border-radius:99px;background:#08282bdb;padding:.5rem .95rem;color:#efffea;border:1px solid #84aa81;text-decoration:none;font:600 .85rem/1.2 var(--lab-sans);display:inline-flex;align-items:center;gap:.45rem}
+.gate-actions a:hover{background:#1b3f36;color:white}
 .gate-actions a span{color:var(--lab-green)}
 [data-manual-pause="true"] .ribbon>div{animation-play-state:paused}
 .after{position:relative;z-index:1;--cyan:var(--lab-green);--line:#54806c;--soft:#c6ded2;background:linear-gradient(#103e32,#0c3028 50%,#092820);color:#f3fff5}
@@ -88,11 +88,11 @@ body.viewer-open{overflow:hidden}
   .portal-marks{top:5svh}.portal-guide p:not(.section-label){font-size:.93rem}
   .viewer-image{height:min(60svh,100vw)}.viewer-caption{font-size:.84rem}
 }
-@media(max-height:520px) and (min-width:600px){.portal-art{width:66svh;top:41%}.portal-guide{bottom:8px;gap:.2rem}.portal-guide .section-label{display:none}.gate-actions a,.motion-control{min-height:34px}}
+@media(max-height:520px) and (min-width:600px){.portal-art{width:66svh;top:41%}.portal-guide{bottom:8px;gap:.2rem}.portal-guide .section-label{display:none}.gate-actions a{min-height:34px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}#portal{height:max(460px,85svh)}.portal-stage{position:relative;height:100%;min-height:0}
   .portal-art{transform:translate(-50%,-50%)}.portal-streams,.portal-glints,.portal-flecks{animation:none}
-  .portal-wash{display:none}.motion-control{display:none}.training-cta span,.album .film a:after,.gallerygrid a:after{transition:none}
+  .portal-wash{display:none}.training-cta span,.album .film a:after,.gallerygrid a:after{transition:none}
 }
 
 /* Recolour cool light in the cover, without recolouring neutral fur or skin tones. */

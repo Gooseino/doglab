@@ -4,8 +4,6 @@
 .opening-flow{pointer-events:none}
 .current-glow,.current-strand{stroke-dashoffset:230}
 .current-under{stroke-dashoffset:-240}
-.opening-pause{position:absolute;z-index:2;right:clamp(12px,2.1vw,38px);bottom:clamp(10px,1.8vw,28px);min-height:44px;color:#dcf4ff;background:#061e30dd;border-color:#446c7b;font-size:.73rem}
-@media(max-width:750px){.opening-pause{bottom:auto;top:10px;right:10px;min-height:44px;font-size:.66rem;padding:5px 10px;background:#082238db}}
 @media(prefers-reduced-motion:no-preference){
  .opening-flow :is(.current-glow,.current-strand){animation:opening-stream 13s linear infinite paused}
  .opening-flow .current-under{animation:opening-cross 17s linear infinite paused}
@@ -47,7 +45,6 @@
 @media(hover:hover) and (pointer:fine){.orbit-shot:hover{z-index:4}.orbit-shot:hover .orbit-print{transform:rotate(0) scale(1.14);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px #57d9ff)}}
 .orbit-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 3px 0}
 .orbit-foot p{color:#b4d7e8;font:500 clamp(11px,2.3cqi,13px)/1.25 var(--lab-sans);text-wrap:pretty;max-width:28ch}
-.orbit-pause{flex:none;padding:7px 10px;min-height:44px;border:1px solid #427e98;color:#d0f4ff;background:#0a2b3f;font:620 clamp(10px,2.2cqi,12px)/1.1 var(--lab-sans)}
 @media(min-width:751px) and (max-width:960px){.training-feature{gap:clamp(22px,3.9vw,38px);grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr)}}
 @media(max-width:350px){.orbit-book .poster-copy{width:60%}.orbit-stage{height:530px}}
 @media(prefers-reduced-motion:reduce){.opening-flow use,.orbit-print{animation:none!important;transition:none!important}}

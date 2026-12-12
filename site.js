@@ -111,7 +111,6 @@ const gate = document.querySelector('#portal');
 const stage = gate.querySelector('.portal-stage');
 const plane = gate.querySelector('.portal-art');
 const realm = document.querySelector('.after');
-const motions = [...document.querySelectorAll('.motion-control')];
 const html = document.documentElement;
 const mobile = matchMedia('(max-width:750px)');
 const chapters = document.querySelector('.chapter-nav');
@@ -119,15 +118,14 @@ const quickBook = document.querySelector('.quick-book');
 const chapterLinks = [...chapters.querySelectorAll('a')];
 const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href')));
 const contacts = document.querySelector('#contacts');
-let gateVisible=true,realmVisible=false,pending=false,paused=false;
-motions.forEach(button => button.hidden=false);
+let gateVisible=true,realmVisible=false,pending=false;
 function updateWorld() {
   pending=false;
-  const canMove=!reduced.matches && !paused && !document.hidden;
+  const canMove=!reduced.matches && !document.hidden;
   gate.classList.toggle('is-running',gateVisible && canMove);
   realm.classList.toggle('is-awake',realmVisible && canMove);
   if(gateVisible){
-    const progress=reduced.matches || paused?0:Math.min(1,Math.max(0,
+    const progress=reduced.matches?0:Math.min(1,Math.max(0,
       -gate.getBoundingClientRect().top/Math.max(1,gate.offsetHeight-stage.offsetHeight)));
     const cover=Math.max(stage.clientWidth,stage.clientHeight)/Math.max(1,plane.offsetWidth)*2.65;
     stage.style.setProperty('--gate-scale',String(1+Math.max(0,cover-1)*progress*progress));
@@ -151,11 +149,6 @@ if('IntersectionObserver' in window){
   });
   observer.observe(gate);observer.observe(realm);
 }else{realmVisible=true;}
-motions.forEach(button=>button.addEventListener('click',()=>{
-  paused=!paused;html.dataset.manualPause=String(paused);
-  motions.forEach(b=>{b.setAttribute('aria-pressed',String(paused));b.textContent=paused?'Продолжить анимацию':'Пауза анимации';});
-  updateWorld();
-}));
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule,{passive:true});
 addEventListener('load',schedule);
@@ -171,21 +164,49 @@ const frame=document.querySelector('#compare-frame');
 const beforeImage=document.querySelector('#pair-before'),afterImage=document.querySelector('#pair-after');
 const count=document.querySelector('.case-count'),holder=document.querySelector('#pair-holder');
 const zoom=document.querySelector('.pair-zoom'),big=document.querySelector('#pair-viewer');
-// Lead with the pair photographed from the closest angles, so both faces remain visible at 50%.
-const pairAssets=[12,1,2,3,4,5,6,7,8,9,10,11,13,14];
-let pair=1;
+// Crop in the original plate's pixels: [left, top, width, optional pan]. Height follows
+// the same 4:5 window in the page and the dialog. For different poses, pan each
+// portrait within its half instead of stitching unrelated faces down the middle.
+const pairs=[
+ [12, [43,177,182],    [428,180,198]],
+ [ 1, [50,156,217,.40],[429,146,207,.91]],
+ [ 2, [76,367,190,.96],[428,196,233,.34]],
+ [ 3, [51,154,179],    [410,157,172]],
+ [ 4, [75,151,192,.76],[432,187,236,.45]],
+ [ 5, [49,154,220,.31],[430,144,220,.52]],
+ [ 6, [52,151,229],    [385,158,180]],
+ [ 7, [52,174,217,.6], [390,128,201,.49]],
+ [ 8, [47,232,220,.99],[466,233,204,.04]],
+ [ 9, [205,232,125,1], [508,194,168,.02]],
+ [10, [60,152,214,.34],[430,189,224,.36]],
+ [11, [217,196,126],   [406,165,146]],
+ [13, [121,200,170],   [534,272,87]],
+ [14, [118,211,169],   [515,147,145]]
+];
+let pair=0;
 function split(){
  const n=Number(range.value);
  frame.style.setProperty('--split',n+'%');
+ frame.querySelector('.tag-before').hidden=n<25;
+ frame.querySelector('.tag-after').hidden=n>65;
  range.setAttribute('aria-valuetext','До '+n+'%, после '+(100-n)+'%');
 }
+function crop(image,src,[x,y,width,pan=0]){
+ image.style.setProperty('--crop-x',x);
+ image.style.setProperty('--crop-y',y);
+ image.style.setProperty('--crop-w',width);
+ image.style.setProperty('--pan',pan);
+ image.src=src;
+}
 function newPair(delta){
- pair=(pair-1+delta+14)%14+1;
- beforeImage.src='photos/forest/work'+pairAssets[pair-1]+'-before.webp';
- afterImage.src='photos/forest/work'+pairAssets[pair-1]+'-after.webp';
- beforeImage.alt='До груминга, работа '+pair;
- afterImage.alt='После груминга, работа '+pair;
- count.textContent='Работа '+pair+' из 14';
+ pair=(pair+delta+pairs.length)%pairs.length;
+ const [asset,before,after]=pairs[pair];
+ const src='photos/work'+asset+'.webp';
+ crop(beforeImage,src,before);
+ crop(afterImage,src,after);
+ beforeImage.alt='До груминга, работа '+(pair+1);
+ afterImage.alt='После груминга, работа '+(pair+1);
+ count.textContent='Работа '+(pair+1)+' из '+pairs.length;
  range.value='50';split();
 }
 document.querySelectorAll('[data-pair-step]').forEach(button=>button.addEventListener('click',()=>newPair(Number(button.dataset.pairStep))));
@@ -194,17 +215,27 @@ split();
 if(big&&typeof big.showModal==='function'){
  zoom.hidden=false;
  const enlarged=big.querySelector('.pair-enlarged');
+ const original=big.querySelector('.pair-original'),plate=big.querySelector('.pair-plate');
+ function showOriginal(visible){
+  frame.hidden=visible;
+  plate.hidden=!visible;
+  original.textContent=visible?'К сравнению':'Оригинал';
+ }
+ original.addEventListener('click',()=>showOriginal(plate.hidden));
  zoom.addEventListener('click',()=>{
+  plate.src=beforeImage.src;
+  plate.alt='До и после груминга, работа '+(pair+1)+' целиком';
   enlarged.append(frame);
   big.showModal();document.body.classList.add('viewer-open');
  });
- big.querySelector('button').addEventListener('click',()=>big.close());
+ big.querySelector('.pair-close').addEventListener('click',()=>big.close());
  big.addEventListener('click',event=>{
   if(event.target!==big)return;
   const b=big.getBoundingClientRect();
   if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)big.close();
  });
  big.addEventListener('close',()=>{
+  showOriginal(false);
   holder.append(frame);
   document.body.classList.remove('viewer-open');
   zoom.focus({preventScroll:true});
@@ -232,11 +263,27 @@ function primaryClick(event){
   let phase=0,raf=0,previous=0,onscreen=false,over=null,pressed=false,focused=false;
   // Do not hide anything unless the observer and motion are both available.
   // The text stays at its natural size throughout, including while its mask opens.
-  let entrance=null,launch=0,escapeTimer=0;
+  let entrance=null,launch=0,escapeTimer=0,depth=null;
+  // A small number of lights at different distances give the camera a
+  // foreground to pass. They exist only for the first approach, never at rest.
+  function addDepth(){
+    depth=document.createElement('div');
+    depth.className='orbit-depth';
+    for(let i=0;i<48;i++){
+      const light=document.createElement('i');
+      const distance=7+((i*73)%41);
+      light.style.setProperty('--angle',(i*137.51).toFixed(2)+'deg');
+      light.style.setProperty('--far',-distance+'cqi');
+      light.style.setProperty('--near',-(distance*3+30+i%7*9)+'cqi');
+      depth.append(light);
+    }
+    orbit.querySelector('.orbit-window').prepend(depth);
+  }
   function settle(){
     if(!entrance)return;
     entrance.disconnect();entrance=null;
     clearTimeout(escapeTimer);launch=0;
+    depth?.remove();depth=null;
     delete orbit.dataset.entrance;
     paint();sync();
   }
@@ -245,7 +292,7 @@ function primaryClick(event){
     entrance.disconnect();
     launch=performance.now();
     orbit.dataset.entrance='opening';
-    escapeTimer=setTimeout(settle,2100);
+    escapeTimer=setTimeout(settle,3260);
     paint();sync();
   }
   // Every photograph centre follows exactly the same Euclidean circle. No stretched
@@ -259,7 +306,8 @@ function primaryClick(event){
       if(launch){
         // A short corkscrew from the same point. Ease out to the exact R10 rail;
         // the seven prints land upright without stretching or changing their size.
-        const t=Math.max(0,Math.min(1,(now-launch-315-i*40)/845));
+        // Once the green ink fills the disc, then the album comes forward.
+        const t=Math.max(0,Math.min(1,(now-launch-1750-i*30)/685));
         const u=(1-t)*(1-t)*(1+1.52*t);
         a-=1.17*u;r*=1-u;
         flight=' rotate('+(-30*u).toFixed(2)+'deg) scale('+(1-u).toFixed(4)+')';
@@ -306,13 +354,13 @@ function primaryClick(event){
     paint();
   }
   function tick(now){
-    if(launch&&now-launch>=1560)settle();
+    if(launch&&now-launch>=2660)settle();
     if(previous&&!entrance)phase=(phase+Math.min(90,Math.max(0,now-previous))/52000)%1;
     previous=now;paint(now);raf=requestAnimationFrame(tick);
   }
   function sync(){
-    if(entrance&&(reduced.matches||paused||held()||(launch&&(!onscreen||document.hidden))))return settle();
-    const moving=onscreen&&!held()&&!reduced.matches&&!paused&&!document.hidden;
+    if(entrance&&(reduced.matches||held()||(launch&&(!onscreen||document.hidden))))return settle();
+    const moving=onscreen&&!held()&&!reduced.matches&&!document.hidden;
     orbit.dataset.moving=String(moving);
     if(moving&&!raf){previous=0;raf=requestAnimationFrame(tick);}
     if(!moving&&raf){cancelAnimationFrame(raf);raf=0;previous=0;}
@@ -329,16 +377,20 @@ function primaryClick(event){
   addEventListener('pointerup',release,{passive:true});addEventListener('pointercancel',release,{passive:true});
   if('IntersectionObserver' in window){
     new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;sync();}).observe(orbit);
-    if(!reduced.matches&&!paused){
+    if(!reduced.matches){
       // The centre reaching the viewport (not the first pixel of the section)
       // starts a single reveal. The native links also work before it or without JS.
       entrance=new IntersectionObserver(([entry])=>{
-        if(entry.isIntersecting&&entry.intersectionRatio>=.3){
+        // Wait until the vanishing point is in view, even on a slow scroll.
+        // On very short screens advance sooner so the copy cannot stay hidden.
+        const targetHeight=entry.boundingClientRect.height;
+        const short=(entry.rootBounds?.height||innerHeight)<targetHeight*.8;
+        if(entry.isIntersecting&&(entry.intersectionRatio>=.8||short)){
           onscreen=true;reveal();
         }
-      },{threshold:.3});
+      },{threshold:[0,.8]});
       entrance.observe(centre);
-      orbit.dataset.entrance='seed';
+      orbit.dataset.entrance='seed';addDepth();
       orbit.closest('.orbit-book').addEventListener('focusin',settle,{once:true});
     }
   }else onscreen=true;
@@ -349,7 +401,7 @@ function primaryClick(event){
   galleryDialog.addEventListener('close',()=>requestAnimationFrame(sync));
   if('MutationObserver' in window)new MutationObserver(sync).observe(galleryDialog,{attributes:true,attributeFilter:['open']});
   reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',()=>{html.dataset.pageHidden=String(document.hidden);sync();});
-  motions.forEach(button=>button.addEventListener('click',sync));size();sync();
+  size();sync();
 })();
 /* The enlarged photo keeps the original album order; a contact thumbnail also
  * enlarges without opening the map or any external service. No-JS links stay real. */
