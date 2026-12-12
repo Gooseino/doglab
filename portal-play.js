@@ -14,9 +14,6 @@
     {type:'lead',svg:'dl-lead',w:150,h:260,title:'Поводок',edge:0,y:.82,lean:-17}];
   let groups=[],raf=0,dirty=true,last=0,clock=0,canAnimate=false;
   after.classList.add('play-ready');
-  const note=document.createElement('p');note.className='play-note';
-  note.innerHTML='<span aria-hidden="true"></span>Амуницию можно перетащить и бросить';
-  after.querySelector('.gallery-heading')?.after(note);
   function stage(host,kind){
     const group={host,kind,live:false,items:[],box:null};groups.push(group);
     host.classList.add('realm-play');host.removeAttribute('aria-hidden');

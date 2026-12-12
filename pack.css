@@ -1,0 +1,65 @@
+#portal-title,.gallery-heading h2,.inside-heading h3 {text-wrap:balance}
+#portal .portal-guide h2 {font-size:clamp(28px,4.1vw,62px)}
+#gallery .gallery-heading h2 {font-size:clamp(36px,5vw,70px)}
+#gallery .inside-heading h3 {font-size:clamp(26px,3vw,44px)}
+@media(max-width:750px){
+  #gallery .gallery-heading,.inside-heading {display:block;position:relative}
+  #gallery .gallery-heading h2 {font-size:clamp(25px,7vw,46px)}
+  #gallery .inside-heading h3 {font-size:clamp(21px,6.2vw,34px)}
+  #gallery .gear-pocket {margin-left:auto;width:20%;height:34px}
+}
+.world .after #contacts .last-call {
+  display:block;text-align:center;margin:clamp(60px,8vw,110px) auto 0;
+}
+.last-call strong {display:block;max-width:none;text-wrap:balance;font-size:clamp(26px,4.1vw,56px)}
+.pack-stage {
+  position:relative;isolation:isolate;
+  width:100%;max-width:1100px;margin:12px auto 0;aspect-ratio:1000/355;
+}
+.pack-art {
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent);
+}
+.pack {
+  width:100%;position:absolute;left:50%;bottom:0;translate:-50% 0;
+  pointer-events:none;mask-image:linear-gradient(black 88%,transparent);
+}
+#contacts .last-call .primary {
+  position:absolute;left:50%;top:24%;translate:-50% -50%;transform:none;
+  display:inline-flex;gap:.55em;white-space:nowrap;align-items:center;
+  padding:0 1.35em;height:clamp(56px,6.2vw,78px);border:2px solid #eeffbf;
+  background:linear-gradient(175deg,#e8ffa1,#a5ff43 70%);color:#082f25;
+  font:800 clamp(16px,1.56vw,22px)/1 var(--lab-sans);letter-spacing:-.025em;
+  border-radius:999px;box-shadow:0 4px 0 #569e22,0 0 23px #9afa38ba,0 0 65px #91ff435e;
+}
+#contacts .last-call .primary svg {width:1.35em;height:1.35em}
+#contacts .last-call .primary:is(:hover,:focus-visible) {filter:brightness(1.13);box-shadow:0 3px 0 #65aa2d,0 0 35px #c5ff02,0 0 78px #9fff51}
+@media(max-width:900px){
+  .pack-stage {height:clamp(248px,38vw,340px)}
+  .pack {width:max(100%,680px)}
+  #contacts .last-call .primary {top:21%}
+}
+@media(max-width:530px){
+  .pack-stage {height:222px}
+  .pack-art {margin-inline:-5vw;mask-image:none}
+  .pack {width:600px}
+  #contacts .last-call .primary {font-size:15px;top:22%;padding-inline:1em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pack-stage.live .pup {animation:eager var(--pace) ease-in-out var(--delay) infinite}
+  .pack-stage.live .reach {animation:stretch var(--pace) ease-in-out var(--delay) infinite}
+  .pack-stage.live .eyes {transform-origin:5px -14px;animation:blink 4.9s var(--delay) infinite}
+  .pack-stage.live .twinkle {animation:glint 1.9s var(--delay) ease-in-out infinite}
+  .pack-stage.live .head {transition:translate .28s}
+  .pack-stage.live:has(.primary:is(:hover,:focus-visible,.folding)) .head {translate:4px -11px}
+  .pack-stage.live:has(.primary:is(:hover,:focus-visible,.folding)) .reach {translate:0 -16px}
+  .pack-stage.live .primary:before {
+    content:"";position:absolute;inset:-3px;border-radius:inherit;
+    box-shadow:0 0 19px #baff4c;pointer-events:none;animation:signal 2.4s infinite ease-out
+  }
+}
+@keyframes eager {50%{transform:translateY(-13px) rotate(3deg)}}
+@keyframes stretch {0%,100%{transform:rotate(6deg) scaleY(.9)}50%{transform:rotate(-5deg) scaleY(1.36)}}
+@keyframes blink {0%,43%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes glint {50%{opacity:.12}}
+@keyframes signal {0%{opacity:.95}75%,100%{opacity:0;inset:-20px}}

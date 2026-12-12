@@ -148,14 +148,14 @@ footer .sound[aria-pressed=true]{color:#102d1a;background:#b7ef72}
   opacity:calc(1 - var(--travel,0));
 }
 #portal .portal-guide,
-.world .after :is(.play-note,.groom-case,.case-display,.album,.film a,
+.world .after :is(.groom-case,.case-display,.album,.film a,
   .gallerygrid figure a,.gallerygrid figcaption,.contact,.arrival-photo,
   .arrival-photo a,.arrival-photo figcaption,.visit-channels,.last-call),
 body footer {
   background:transparent; border:0; box-shadow:none; border-radius:0;
 }
 .world .after .quiet-title::before {content:none}
-.world .after :is(.contact,.album,.case-copy,.case-display,.last-call,.play-note) {padding-inline:0}
+.world .after :is(.contact,.album,.case-copy,.case-display,.last-call) {padding-inline:0}
 .world .after .contact,.world .after .album {padding-block:0}
 .world .after .gallerygrid figure a {padding:0}
 .world .after .gallerygrid figcaption {padding:6px 0 0}

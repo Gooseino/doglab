@@ -49,8 +49,6 @@
    second image, or independently restarted animation at the bottom of the page. */
 .after::after{content:"";display:block;height:var(--realm-footer-size,90px)}
 footer{position:relative;z-index:1;margin-block-start:calc(0px - var(--realm-footer-size,90px));background:linear-gradient(100deg,#07281de8,#0b3527ce 64%,#092e21d4)}
-.play-note{display:flex;align-items:center;gap:.45rem;width:fit-content;max-width:100%;margin:-8px 0 16px;padding:.3rem .6rem;border:1px solid #76965977;border-radius:20px;background:#102e24e0;color:#e4eed0;font:500 .77rem/1.35 var(--lab-sans);pointer-events:none!important}
-.play-note span{width:7px;height:7px;border-radius:50%;background:#c9f495;box-shadow:0 0 8px #a5e26f99;flex:none}
 .realm-play .realm-gear{display:none!important}
 .realm-token{
   appearance:none;border:0;background:transparent;padding:0;position:absolute;left:0;top:0;z-index:1;
@@ -72,7 +70,6 @@ footer{position:relative;z-index:1;margin-block-start:calc(0px - var(--realm-foo
 .after.play-ready .gear-pocket svg{visibility:hidden}
 @media(max-width:750px){
  .after.play-ready .gear-pocket{display:block!important;pointer-events:none}
- .play-note{margin-top:-3px;margin-bottom:12px;font-size:.73rem}
 }
 
 .realm-play:not([inert]) .realm-token{will-change:transform}
