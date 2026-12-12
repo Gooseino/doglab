@@ -175,8 +175,7 @@ const viewer=document.querySelector('#photo-viewer');
 if(viewer && typeof viewer.showModal==='function'){
   const full=viewer.querySelector('.viewer-image'),caption=viewer.querySelector('.viewer-caption'),
     close=viewer.querySelector('.viewer-close'),[back,forward]=viewer.querySelectorAll('.viewer-nav button');
-  const source=viewer.querySelector('.viewer-source'),detail=source.querySelector('.viewer-detail'),variantButton=source.querySelector('.viewer-variant');
-  let group=[],index=0,trigger=null,sessionOpen=false;
+  let group=[],index=0,trigger=null;
   let flight;
   function fly(reverse) {
     if (reduced.matches || !full.animate || !trigger) return;
@@ -194,27 +193,21 @@ if(viewer && typeof viewer.showModal==='function'){
     if(flight) flight.onfinish=()=>viewer.close();
     else viewer.close();
   }
-  function show(next,session=false){
+  function show(next){
     flight?.cancel();
     const direction=Math.sign(next-index);
     if(viewer.open && !reduced.matches) flight=full.animate?.(
       [{opacity:.3,translate:(direction*36)+'px 0'},{opacity:1,translate:'0 0'}],{duration:240});
     index=(next+group.length)%group.length;
     const picture=group[index],training=!!picture.width;
-    sessionOpen=!!(session&&picture.session);
-    const width=sessionOpen?picture.sessionW:picture.width,height=sessionOpen?picture.sessionH:picture.height;
-    const sourceURL=sessionOpen?picture.session:picture.href,albumNumber='Кадр '+(index+1)+' из '+group.length;
+    const {width,height}=picture;
+    const albumNumber='Кадр '+(index+1)+' из '+group.length;
     viewer.dataset.training=String(training);
-    full.src=sourceURL;full.alt=sessionOpen?'Кинолог в камуфляже наклонился к коричневой собаке в зале':picture.alt;
+    full.src=picture.href;full.alt=picture.alt;
     if(training){full.width=width;full.height=height;full.style.setProperty('--photo-ratio',width+'/'+height);}
     else{full.removeAttribute('width');full.removeAttribute('height');full.style.removeProperty('--photo-ratio');}
-    source.hidden=!training;
-    if(training){
-      detail.textContent=(picture.variant==='approved'&&!sessionOpen?'Кадр из коллажа':'Исходное фото')+' · '+width+' × '+height;
-      variantButton.hidden=!picture.session;
-      if(picture.session)variantButton.textContent=sessionOpen?'Вернуться к кадру из коллажа':'Фото этого занятия в другом ракурсе';
-    }
-    caption.textContent=albumNumber+(sessionOpen?' · Другой ракурс занятия':(training?' · '+picture.title:full.alt?' · '+full.alt:''));
+    const description=picture.title||picture.alt;
+    caption.textContent=albumNumber+(description?' · '+description:'');
     back.disabled=forward.disabled=group.length<2;
   }
   function openView(link,photos,initial,world){
@@ -238,7 +231,6 @@ if(viewer && typeof viewer.showModal==='function'){
       event.preventDefault();openView(link,links.map(photoFrom),i,'green');
     });
   });
-  variantButton.addEventListener('click',()=>show(index,!sessionOpen));
   close.addEventListener('click',dismiss);
   viewer.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
   const film=viewer.querySelector('.viewer-film');

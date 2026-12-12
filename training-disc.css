@@ -51,15 +51,10 @@
 #photo-viewer .viewer-film{margin:.75rem 0;display:grid;place-items:center;min-height:0}
 #photo-viewer .viewer-film>.viewer-image{margin:0}
 #photo-viewer[data-training="true"]{width:min(94vw,870px);max-height:95svh;overflow:auto}
-#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,65svh,700px);background:#051726;border:1px solid #264a62;border-radius:10px;overflow:hidden}
+#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,72svh,940px);grid-template: minmax(0,1fr) / minmax(0,1fr);overflow:hidden}
 #photo-viewer[data-training="true"] .viewer-image{display:block;width:auto;height:auto;min-height:0;max-width:100%;max-height:100%;object-fit:contain;background:none;aspect-ratio:var(--photo-ratio,auto);}
-.viewer-source{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;margin:0 0 .45rem}
-.viewer-source[hidden],.viewer-variant[hidden]{display:none}
-.viewer-detail{color:#aacee1;font:550 .77rem/1.35 var(--lab-sans);font-variant-numeric:tabular-nums}
-.viewer-variant{min-height:40px;padding:.5rem .75rem;color:#c5f1ff;border:1px solid #40758f;background:#102f47;font:650 .78rem/1.18 var(--lab-sans);border-radius:20px;}
-.viewer-variant:is(:hover,:focus-visible){background:#224b62;color:white}
-@media(max-width:750px){#photo-viewer[data-training="true"]{width:calc(100vw - 16px)}#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,61svh,660px)}.viewer-source{align-items:flex-start}.viewer-variant{min-height:44px}}
-@media(max-height:560px){#photo-viewer[data-training="true"] .viewer-film{height:clamp(100px,48svh,370px)}}
+@media(max-width:750px){#photo-viewer[data-training="true"]{width:calc(100vw - 16px)}#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,68svh,820px)}}
+@media(max-height:560px){#photo-viewer[data-training="true"] .viewer-film{height:clamp(100px,calc(100svh - 155px),390px)}}
 #portal .portal-guide{width:max-content;max-width:calc(100% - 32px);padding:clamp(13px,1.7vh,21px) clamp(17px,2.6vw,42px);bottom:clamp(21px,4.1vh,52px);border:1px solid #a2dc7c8f;border-radius:25px;background:linear-gradient(125deg,#06291bed,#0a3925e8);box-shadow:0 8px 26px #103d2540;color:#fff;gap:.45rem;text-shadow:none}
 #portal .portal-guide h2{font-size:clamp(30px,min(4.35vw,6.9vh),64px);color:#fff}
 #portal .portal-guide h2 em{color:#c6ff81}
@@ -183,3 +178,9 @@
     .orbit-book .poster-copy .poster-outro{font-size:clamp(11px,3.06cqi,12.4px);line-height:max(12.18px,3.248cqi);letter-spacing:-.014em}
   }
 }
+
+/* Use the whole portrait in the lesson strip and the viewer. */
+.album .film.class a {overflow:hidden;display:grid;place-items:center}
+.album .film.class img {width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.orbit-book .orbit-mat img {object-fit:contain}
+#photo-viewer[data-training="true"] .viewer-image {width:100%;height:100%;object-fit:contain}
