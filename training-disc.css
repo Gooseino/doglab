@@ -64,17 +64,6 @@
 .viewer-variant:is(:hover,:focus-visible){background:#224b62;color:white}
 @media(max-width:750px){#photo-viewer[data-training="true"]{width:calc(100vw - 16px)}#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,61svh,660px)}.viewer-source{align-items:flex-start}.viewer-variant{min-height:44px}}
 @media(max-height:560px){#photo-viewer[data-training="true"] .viewer-film{height:clamp(100px,48svh,370px)}}
-/* Filled throughout the transition and beyond. The image's nearest transparent
-   edge is 31% from its centre, so size for that *inked* radius, not the file box. */
-#portal .portal-stage,.after .realm-look,#portal .portal-wash .realm-look{background:#318c31}
-#portal .portal-stage,.after .realm-look{--ink-cover:max(248vw,248svh)}
-@supports(width:calc(1.76 * hypot(100vw,100svh))){
- #portal .portal-stage,.after .realm-look{--ink-cover:calc(1.76 * hypot(100vw,100svh))}
-}
-#portal .portal-art{top:50%;left:50%;width:var(--ink-cover);max-width:none;}
-#portal .organic-ink{filter:none;}
-.after .realm-vortex,#portal .portal-wash .realm-vortex{width:var(--ink-cover);opacity:.94;filter:none}
-.after .realm-look:after,#portal .portal-wash .realm-look:after{background:none}
 #portal .portal-guide{width:max-content;max-width:calc(100% - 32px);padding:clamp(13px,1.7vh,21px) clamp(17px,2.6vw,42px);bottom:clamp(21px,4.1vh,52px);border:1px solid #a2dc7c8f;border-radius:25px;background:linear-gradient(125deg,#06291bed,#0a3925e8);box-shadow:0 8px 26px #103d2540;color:#fff;gap:.45rem;text-shadow:none}
 #portal .portal-guide h2{font-size:clamp(30px,min(4.35vw,6.9vh),64px);color:#fff}
 #portal .portal-guide h2 em{color:#c6ff81}

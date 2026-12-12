@@ -54,15 +54,12 @@
     const tail=Math.ceil(fr.height)+'px';if(root.style.getPropertyValue('--realm-footer-size')!==tail)root.style.setProperty('--realm-footer-size',tail);
     const wasAnimating=canAnimate;
     canAnimate=!reduce.matches&&root.dataset.manualPause!=='true'&&!document.hidden;
-    root.classList.toggle('realm-current-on',canAnimate&&(ar.top<view&&ar.bottom>0||gr.top<view&&gr.bottom>0));
     const gateFrac=clamp(-gr.top/Math.max(1,gate.offsetHeight-gateStage.offsetHeight),0,1);
-    gate.classList.toggle("realm-through",gateFrac>=.999&&!reduce.matches&&root.dataset.manualPause!=="true");
     const pocketBox=sel=>{const el=after.querySelector(sel);return el?.getBoundingClientRect()};
     const pockets=mobile?[pocketBox('.pocket-collar'),pocketBox('.pocket-lead')]:[];
     for(const g of groups){
       const f=g.kind==='field',r=g.host.getBoundingClientRect(),W=r.width,H=r.height;
       g.box=r;
-      if(r.bottom>0&&r.top<view){const center=(view*.5-r.top).toFixed(2)+"px";if(g.host.style.getPropertyValue("--ink-center")!==center)g.host.style.setProperty("--ink-center",center);}
       const live=!document.hidden&&r.bottom>5&&r.top<view-5&&(f?ar.bottom>0&&ar.top<view:
         gr.bottom>0&&gr.top<view&&gateFrac>.66&&!reduce.matches&&root.dataset.manualPause!=='true');
       if(!live&&g.live){for(const t of g.items){if(t.pid!==null)releaseCapture(t);if(t.mode==='held'||t.mode==='fly')t.mode='return';}}

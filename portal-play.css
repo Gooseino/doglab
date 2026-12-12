@@ -1,23 +1,49 @@
-/* The end of the gate and the world beyond share the same full-frame ink plate.
-   The gallery and controls stay in their own, higher stacking context. */
-.after .realm-look,.portal-wash .realm-look{background:radial-gradient(ellipse at 51% 47%,#15372b 0%,#12372a 46%,#0a271e 100%)}
-.after .realm-vortex,.portal-wash .realm-vortex{
-  left:50%;top:var(--ink-center,50%);right:auto;width:max(122vw,133svh);height:auto;max-width:none;
-  transform-origin:50% 50%;transform:translate(-50%,-50%) rotate(-12deg);
-  opacity:.42;filter:none;will-change:transform;
+/* One sticky sheet of ink, shared by the entrance, gallery and footer.
+   The two transparent gear layers remain independently draggable over it. */
+.world{margin-top:clamp(32px,5vw,75px);background:#318c31}
+.world #portal,.world .portal-stage,.world .portal-wash,.world .realm-look,
+.world .realm-look::after,.world .after{background:transparent}
+.world #portal{margin-top:0}
+.world>.portal-plane{
+  position:sticky;inset:auto;top:0;z-index:-1;isolation:isolate;
+  height:100vh;height:100svh;height:100dvh;
+  margin-bottom:-100vh;margin-bottom:-100svh;margin-bottom:-100dvh;
+  overflow:hidden;pointer-events:none;background:#318c31
 }
-.after .realm-look::after,.portal-wash .realm-look::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse at 53% 44%,transparent 10%,#08241a26 70%,#05201670 100%);
+.world>.portal-plane::before{
+  content:"";position:absolute;inset:0;opacity:var(--sky,1);
+  transform-origin:50% 38%;transform:scale(var(--stars,1));
+  background:
+    radial-gradient(1px 1px at 12% 19%,#b1fdffe3,transparent) 0 0/79px 87px,
+    radial-gradient(1.7px 1.7px at 75% 47%,#69ceffb3,transparent) 0 0/149px 121px,
+    radial-gradient(1.3px 1.3px at 43% 79%,#57def16b,transparent) 0 0/51px 67px,
+    radial-gradient(ellipse at 50% 38%,#13656a 0,#0c4463 13%,#0a3459 27%,#072746 51%,#04182f 78%,#031426)
 }
+/* At the first paint, even before JS runs, the portal is far away.
+   Its nearest solid edge is .31 of the source width from the centre. */
+.world .portal-art{
+  top:50%;left:50%;width:min(35vw,23svh);max-width:none;transform-origin:center;
+  transform:translate(-50%,calc(-50% - var(--lift,12svh))) scale(var(--lens,1)) rotate(var(--turn,-40deg))
+}
+.world .portal-art::before{
+  content:"";position:absolute;inset:-22%;border-radius:50%;
+  opacity:var(--sky,1);background:radial-gradient(circle,#b8ff994d 10%,#9afa8738 26%,#67f88711 40%,transparent 55%)
+}
+.world .ink-base{position:relative;display:block;width:100%;height:auto;opacity:.94;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
- .after .realm-vortex,.portal-wash .realm-vortex{animation:doglab-realm-current 84s linear infinite paused}
- html.realm-current-on .after .realm-vortex,html.realm-current-on .portal-wash .realm-vortex{animation-play-state:running}
- html[data-manual-pause="true"] .realm-vortex{animation-play-state:paused!important}
+ .world #portal{height:205vh;height:205svh}
+ .world .ink-base{animation:doglab-realm-current 60s linear infinite paused}
+ .world.is-flowing .ink-base{animation-play-state:running}
+ .world .portal-plane.is-travelling .portal-art,
+ .world .portal-plane.is-travelling::before{transition:transform 140ms cubic-bezier(.15,.55,.3,1)}
 }
 @keyframes doglab-realm-current{
- from{transform:translate(-50%,-50%) rotate(-12deg)}
- to{transform:translate(-50%,-50%) rotate(348deg)}
+ from{transform:rotate(-12deg)}
+ to{transform:rotate(348deg)}
+}
+@media(prefers-reduced-motion:reduce),(scripting:none){
+ .world .portal-plane::before,.world .portal-art::before{display:none}
+ .world .portal-art{width:max(248vw,248svh);transform:translate(-50%,-50%)}
 }
 /* Extend the same sticky backdrop under the semantic page footer; no seam,
    second image, or independently restarted animation at the bottom of the page. */
@@ -46,10 +72,7 @@ footer{position:relative;z-index:1;margin-block-start:calc(0px - var(--realm-foo
 .after.play-ready .gear-pocket svg{visibility:hidden}
 @media(max-width:750px){
  .after.play-ready .gear-pocket{display:block!important;pointer-events:none}
- .after .realm-vortex,.portal-wash .realm-vortex{width:max(156vw,120svh);opacity:.42}
  .play-note{margin-top:-3px;margin-bottom:12px;font-size:.73rem}
 }
 
-/* Once the wash is fully opaque, its giant, invisible transition disk need not be rasterized. */
-#portal.realm-through .portal-plane{visibility:hidden}
 .realm-play:not([inert]) .realm-token{will-change:transform}

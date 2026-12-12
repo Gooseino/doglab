@@ -109,7 +109,10 @@ document.querySelectorAll('[data-open-category]').forEach(link => {
  * the wheel or changes the page position. Only a visible, unpaused world animates. */
 const gate = document.querySelector('#portal');
 const stage = gate.querySelector('.portal-stage');
-const plane = gate.querySelector('.portal-art');
+const world=gate.closest('.world');
+const sky=world.querySelector('.portal-plane');
+const lens=sky.querySelector('.portal-art');
+const gateGuide=gate.querySelector('.portal-guide'),gateMarks=gate.querySelector('.portal-marks');
 const realm = document.querySelector('.after');
 const html = document.documentElement;
 const mobile = matchMedia('(max-width:750px)');
@@ -124,14 +127,32 @@ function updateWorld() {
   const canMove=!reduced.matches && !document.hidden;
   gate.classList.toggle('is-running',gateVisible && canMove);
   realm.classList.toggle('is-awake',realmVisible && canMove);
-  if(gateVisible){
-    const progress=reduced.matches?0:Math.min(1,Math.max(0,
-      -gate.getBoundingClientRect().top/Math.max(1,gate.offsetHeight-stage.offsetHeight)));
-    const cover=Math.max(stage.clientWidth,stage.clientHeight)/Math.max(1,plane.offsetWidth)*2.65;
-    stage.style.setProperty('--gate-scale',String(1+Math.max(0,cover-1)*progress*progress));
-    const dissolve=Math.min(1,Math.max(0,(progress-.49)/.5));
-    stage.style.setProperty('--gate-wash',String(dissolve*dissolve*(3-2*dissolve)));
-  }
+  world.classList.toggle('is-flowing',canMove&&(gateVisible||realmVisible));
+  // Use the physical distance from #portal, not time since first paint. Both
+  // a direct link and a chapter link land on the distant view. No scroll trap.
+  const gateTop=gate.getBoundingClientRect().top;
+  const travel=Math.max(1,gate.offsetHeight-stage.offsetHeight);
+  const fraction=Math.min(1,Math.max(0,-gateTop/travel));
+  const t=reduced.matches?1:Math.min(1,Math.max(0,(fraction-.05)/.84));
+  const dolly=t*t*(3-2*t);
+  // Size the visible silhouette to the free blue area above the caption.
+  // Bake the full-cover width into the element only once per viewport size:
+  // all travel is a transform and the very same image stays behind the footer.
+  const w=sky.clientWidth,h=sky.clientHeight,cover=Math.ceil(1.76*Math.hypot(w,h));
+  const upper=gateMarks.offsetTop+gateMarks.offsetHeight,lower=gateGuide.offsetTop;
+  const far=Math.max(64,Math.min(w*.35,h*.23,(lower-upper)*.59));
+  const lift=Math.max(h*.05,Math.min(h*.26,(h-lower-upper)/2));
+  const size=Math.pow(far/cover,1-dolly);
+  const atmosphere=Math.min(1,Math.max(0,(1-dolly)*11));
+  sky.classList.toggle('is-travelling',canMove&&fraction>0&&fraction<.99);
+  if(lens.style.width!==cover+'px')lens.style.width=cover+'px';
+  sky.style.setProperty('--lens',size.toFixed(6));
+  sky.style.setProperty('--lift',(lift*(1-dolly)).toFixed(2)+'px');
+  sky.style.setProperty('--turn',(-40*(1-dolly)).toFixed(2)+'deg');
+  sky.style.setProperty('--sky',atmosphere.toFixed(3));
+  sky.style.setProperty('--stars',(1+1.6*dolly).toFixed(4));
+  const wash=Math.min(1,Math.max(0,(fraction-.53)/.30));
+  stage.style.setProperty('--gate-wash',String(wash*wash*(3-2*wash)));
   const pos=sections.map(el=>el.getBoundingClientRect());
   const contactsTop=contacts.getBoundingClientRect().top;
   const line=Math.min(innerHeight*.32,180);
@@ -151,7 +172,7 @@ if('IntersectionObserver' in window){
 }else{realmVisible=true;}
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',schedule,{passive:true});
-addEventListener('load',schedule);
+addEventListener('load',schedule);addEventListener('pageshow',schedule);
 reduced.addEventListener('change',schedule);mobile.addEventListener('change',schedule);
 document.addEventListener('visibilitychange',schedule);
 updateWorld();
