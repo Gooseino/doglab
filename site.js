@@ -216,74 +216,102 @@ const orbit=document.querySelector('.orbit-stage');
 const orbitCards=[...orbit.querySelectorAll('.orbit-shot')];
 function photoFrom(link){
   const picture=link.querySelector('img');
-  return {href:link.href,alt:picture.alt,title:link.dataset.photoTitle||''};
+  return {href:link.href,alt:picture.alt,title:link.dataset.photoTitle||'',width:Number(link.dataset.nativeWidth)||0,
+    height:Number(link.dataset.nativeHeight)||0,variant:link.dataset.photoVariant||'',session:link.dataset.sessionSrc||'',
+    sessionW:Number(link.dataset.sessionWidth)||0,sessionH:Number(link.dataset.sessionHeight)||0};
 }
 const trainingPhotos=orbitCards.map(photoFrom);
 function primaryClick(event){
   return !event.defaultPrevented && event.button===0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }
-/* The tracks stay upright around a protected central typesetting area. Larger at the
-   top/bottom, compact along the sides; only seven composited transforms change per frame.
-   The same stage remains fully clickable in no-script and reduced-motion layouts. */
+/* Upright prints orbit a fixed central inscription at equal angular distances.
+   The stable album button is available alongside direct touch and keyboard targets. */
 (() => {
   orbit.dataset.enhanced='true';
   const centre=orbit.querySelector('.poster-copy');
   let phase=0,raf=0,previous=0,onscreen=false,over=null,pressed=false,focused=false;
-  let W=0,H=0,copyW=0,copyH=0,maxW=0,maxH=0;
-  const smooth=t=>(t=Math.min(1,Math.max(0,t)),t*t*(3-2*t));
+  // Do not hide anything unless the observer and motion are both available.
+  // The text stays at its natural size throughout, including while its mask opens.
+  let entrance=null,launch=0,escapeTimer=0;
+  function settle(){
+    if(!entrance)return;
+    entrance.disconnect();entrance=null;
+    clearTimeout(escapeTimer);launch=0;
+    delete orbit.dataset.entrance;
+    paint();sync();
+  }
+  function reveal(){
+    if(!entrance||launch)return;
+    entrance.disconnect();
+    launch=performance.now();
+    orbit.dataset.entrance='opening';
+    escapeTimer=setTimeout(settle,2100);
+    paint();sync();
+  }
+  // Every photograph centre follows exactly the same Euclidean circle. No stretched
+  // ellipse, corner interpolation, size-based displacement or rotating typography.
+  let W=0,H=0,cardW=0,cardH=0,radius=0;
   const held=()=>!!over||pressed||focused||document.querySelector('#photo-viewer').open;
-  let track=[],length=0;
-  // Build once per resize. Even spacing in travelled pixels, rather than equal
-  // angles around a tall rectangle, stops seven prints bunching at its corners.
-  function buildTrack(){
-    track=[];length=0;
-    const margin=Math.max(5,Math.min(11,W*.016)),aspect=maxH/maxW,steps=400;
-    for(let i=0;i<=steps;i++){
-      const theta=(-.75+2*i/steps)*Math.PI,c=Math.cos(theta),s=Math.sin(theta);
-      const norm=Math.pow(Math.pow(Math.abs(c),8)+Math.pow(Math.abs(s),8),1/8);
-      const x=c/norm,y=s/norm,ax=Math.abs(x),ay=Math.abs(y);
-      const small=Math.max(44,W*.15),desired=small+(maxW-small)*smooth((ay-.38)/.55);
-      const fitX=(ax*(W/2-margin)-copyW/2-3)/(ax*.5+.618);
-      const fitY=(ay*(H/2-margin)-copyH/2-4)/((ay*.5+.62)*aspect);
-      const w=Math.max(44,Math.min(desired,Math.max(fitX,fitY))),h=w*aspect;
-      const X=W/2+x*(W/2-w/2-margin),Y=H/2+y*(H/2-h/2-margin);
-      if(track.length){const prev=track[track.length-1];length+=Math.hypot(X-prev.x,Y-prev.y);}
-      track.push({x:X,y:Y,w,d:length});
+  function paint(now=performance.now()){
+    if(!W||!H)return;
+    for(let i=0;i<orbitCards.length;i++){
+      let a=((phase+i/orbitCards.length)*2-.72)*Math.PI,r=radius,flight='';
+      if(launch){
+        // A short corkscrew from the same point. Ease out to the exact R10 rail;
+        // the seven prints land upright without stretching or changing their size.
+        const t=Math.max(0,Math.min(1,(now-launch-315-i*40)/845));
+        const u=(1-t)*(1-t)*(1+1.52*t);
+        a-=1.17*u;r*=1-u;
+        flight=' rotate('+(-30*u).toFixed(2)+'deg) scale('+(1-u).toFixed(4)+')';
+      }
+      const x=W/2+r*Math.cos(a)-cardW/2,y=H/2+r*Math.sin(a)-cardH/2;
+      orbitCards[i].style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)'+flight;
     }
-  }
-  function at(fraction){
-    const target=((fraction%1)+1)%1*length;
-    let lo=0,hi=track.length-1;
-    while(hi-lo>1){const mid=(lo+hi)>>1;if(track[mid].d>target)hi=mid;else lo=mid;}
-    const A=track[lo],B=track[hi],t=(target-A.d)/Math.max(.00001,B.d-A.d);
-    return {x:A.x+(B.x-A.x)*t,y:A.y+(B.y-A.y)*t,w:A.w+(B.w-A.w)*t,fit:1};
-  }
-  function paint(){
-    if(!W||!H||!length)return;
-    const aspect=maxH/maxW,poses=orbitCards.map((_,j)=>at(phase+j/orbitCards.length));
-    // Reserve room for the enlarged hover as well. Text stays untouched and all
-    // seven subjects remain simultaneously addressable, even at 320px.
-    for(let i=0;i<poses.length;i++)for(let j=i+1;j<poses.length;j++){
-      const a=poses[i],b=poses[j],sum=a.w+b.w;
-      const fit=Math.max((Math.abs(a.x-b.x)-4)/(.621*sum),(Math.abs(a.y-b.y)-4)/(.621*sum*aspect));
-      a.fit=Math.min(a.fit,fit);b.fit=Math.min(b.fit,fit);
-    }
-    poses.forEach(({x,y,w,fit},i)=>{
-      const width=Math.max(44,w*Math.min(1,fit));
-      orbitCards[i].style.transform='translate3d('+(x-maxW/2).toFixed(2)+'px,'+(y-maxH/2).toFixed(2)+'px,0) scale('+(width/maxW).toFixed(6)+')';
-    });
   }
   function size(){
-    W=orbit.clientWidth;H=orbit.clientHeight;copyW=centre.offsetWidth;copyH=centre.offsetHeight;
-    maxW=W*.362;maxH=maxW*1.16;buildTrack();
-    orbitCards.forEach(a=>{a.style.left='0';a.style.top='0';a.style.setProperty('--cw',maxW+'px');a.style.setProperty('--ch',maxH+'px');});
+    W=orbit.clientWidth;H=orbit.clientHeight;const d=Math.min(W,H);
+    if(!d)return;
+    // Reserve room for the enlarged visible border, not the transparent corners.
+    // Measurements happen on resize/font changes only; animation still updates
+    // seven transforms, and all centres travel on exactly the same circle.
+    const wide=Math.min(1,Math.max(0,(d-380)/210)),target=Math.max(50,d*(.196+.019*wide));
+    const bounds=orbit.getBoundingClientRect(),middle=bounds.left+W/2,cy=bounds.top+H/2;
+    const edge=Math.min(middle,document.documentElement.clientWidth-middle),cardStyle=getComputedStyle(orbitCards[0]);
+    const lift=parseFloat(cardStyle.getPropertyValue('--lift'))||1.08;
+    const corner=(parseFloat(cardStyle.getPropertyValue('--print-round'))||12)/100;
+    const rail=w=>Math.min(d*.423,edge-w*.55-3);
+    const lines=[],nodes=document.createTreeWalker(centre,NodeFilter.SHOW_TEXT);
+    while(nodes.nextNode()){
+      if(!nodes.currentNode.textContent.trim())continue;
+      const line=document.createRange();line.selectNodeContents(nodes.currentNode);
+      for(const rect of line.getClientRects())if(rect.width)lines.push([
+        Math.max(Math.abs(rect.left-middle),Math.abs(rect.right-middle)),
+        Math.max(Math.abs(rect.top-cy),Math.abs(rect.bottom-cy))]);
+    }
+    function clears(w){
+      const ww=w*lift,hh=ww*1.04,rx=ww*corner,ry=hh*corner,r=rail(w);
+      // A rounded print is its smaller core rectangle plus a corner ellipse.
+      // Conservatively bound that ellipse by its larger radius for all 360°.
+      return lines.every(([x,y])=>Math.hypot(x+ww*.5-rx,y+hh*.5-ry)+Math.max(rx,ry)+3.0<=r);
+    }
+    cardW=target;
+    if(!clears(target)){
+      let lo=44,hi=target;
+      for(let j=0;j<9;j++){const mid=(lo+hi)/2;if(clears(mid))lo=mid;else hi=mid;}
+      cardW=lo;
+    }
+    cardH=cardW*1.04;radius=rail(cardW);
+    orbit.style.setProperty('--circle-rail',(radius/d*1000).toFixed(2)+'px');
+    orbitCards.forEach(a=>{a.style.left='0';a.style.top='0';a.style.setProperty('--cw',cardW.toFixed(2)+'px');a.style.setProperty('--ch',cardH.toFixed(2)+'px');});
     paint();
   }
   function tick(now){
-    if(previous)phase=(phase+Math.min(90,Math.max(0,now-previous))/52000)%1;
-    previous=now;paint();raf=requestAnimationFrame(tick);
+    if(launch&&now-launch>=1560)settle();
+    if(previous&&!entrance)phase=(phase+Math.min(90,Math.max(0,now-previous))/52000)%1;
+    previous=now;paint(now);raf=requestAnimationFrame(tick);
   }
   function sync(){
+    if(entrance&&(reduced.matches||paused||held()||(launch&&(!onscreen||document.hidden))))return settle();
     const moving=onscreen&&!held()&&!reduced.matches&&!paused&&!document.hidden;
     orbit.dataset.moving=String(moving);
     if(moving&&!raf){previous=0;raf=requestAnimationFrame(tick);}
@@ -299,8 +327,21 @@ function primaryClick(event){
   });
   const release=()=>{pressed=false;sync();};
   addEventListener('pointerup',release,{passive:true});addEventListener('pointercancel',release,{passive:true});
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;sync();}).observe(orbit);
-  else onscreen=true;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;sync();}).observe(orbit);
+    if(!reduced.matches&&!paused){
+      // The centre reaching the viewport (not the first pixel of the section)
+      // starts a single reveal. The native links also work before it or without JS.
+      entrance=new IntersectionObserver(([entry])=>{
+        if(entry.isIntersecting&&entry.intersectionRatio>=.3){
+          onscreen=true;reveal();
+        }
+      },{threshold:.3});
+      entrance.observe(centre);
+      orbit.dataset.entrance='seed';
+      orbit.closest('.orbit-book').addEventListener('focusin',settle,{once:true});
+    }
+  }else onscreen=true;
   if('ResizeObserver' in window){const ro=new ResizeObserver(size);ro.observe(orbit);ro.observe(centre);}
   addEventListener('resize',size,{passive:true});
   document.fonts?.ready.then(size);
@@ -316,11 +357,25 @@ const viewer=document.querySelector('#photo-viewer');
 if(viewer && typeof viewer.showModal==='function'){
   const full=viewer.querySelector('.viewer-image'),caption=viewer.querySelector('.viewer-caption'),
     close=viewer.querySelector('.viewer-close'),[back,forward]=viewer.querySelectorAll('.viewer-nav button');
-  let group=[],index=0,trigger=null;
-  function show(next){
+  const source=viewer.querySelector('.viewer-source'),detail=source.querySelector('.viewer-detail'),variantButton=source.querySelector('.viewer-variant');
+  let group=[],index=0,trigger=null,sessionOpen=false;
+  function show(next,session=false){
     index=(next+group.length)%group.length;
-    const picture=group[index];full.src=picture.href;full.alt=picture.alt;
-    caption.textContent='Кадр '+(index+1)+' из '+group.length+(full.alt?' · '+full.alt:'');
+    const picture=group[index],training=!!picture.width;
+    sessionOpen=!!(session&&picture.session);
+    const width=sessionOpen?picture.sessionW:picture.width,height=sessionOpen?picture.sessionH:picture.height;
+    const sourceURL=sessionOpen?picture.session:picture.href,albumNumber='Кадр '+(index+1)+' из '+group.length;
+    viewer.dataset.training=String(training);
+    full.src=sourceURL;full.alt=sessionOpen?'Кинолог в камуфляже наклонился к коричневой собаке в зале':picture.alt;
+    if(training){full.width=width;full.height=height;full.style.setProperty('--photo-ratio',width+'/'+height);}
+    else{full.removeAttribute('width');full.removeAttribute('height');full.style.removeProperty('--photo-ratio');}
+    source.hidden=!training;
+    if(training){
+      detail.textContent=(picture.variant==='approved'&&!sessionOpen?'Кадр из коллажа':'Исходное фото')+' · '+width+' × '+height;
+      variantButton.hidden=!picture.session;
+      if(picture.session)variantButton.textContent=sessionOpen?'Вернуться к кадру из коллажа':'Фото этого занятия в другом ракурсе';
+    }
+    caption.textContent=albumNumber+(sessionOpen?' · Другой ракурс занятия':(training?' · '+picture.title:full.alt?' · '+full.alt:''));
     back.disabled=forward.disabled=group.length<2;
   }
   function openView(link,photos,initial,world){
@@ -343,6 +398,7 @@ if(viewer && typeof viewer.showModal==='function'){
       event.preventDefault();openView(link,links.map(photoFrom),i,'green');
     });
   });
+  variantButton.addEventListener('click',()=>show(index,!sessionOpen));
   close.addEventListener('click',()=>viewer.close());
   back.addEventListener('click',()=>show(index-1));forward.addEventListener('click',()=>show(index+1));
   viewer.addEventListener('keydown',event=>{

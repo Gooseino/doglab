@@ -1,0 +1,154 @@
+/* The training notebook is a round instrument, not a rectangular poster. */
+.training-feature{grid-template-columns:minmax(0,1.3fr) minmax(0,.84fr);gap:clamp(28px,6.5vw,97px)}
+.training-poster.orbit-book{align-self:center;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.orbit-book .poster-ledger{margin:0 max(6px,3%) 10px;display:flex;align-items:center;gap:12px;line-height:1.5;color:#98cbe2;font-weight:650}
+.orbit-book .poster-ledger:after{content:"";flex:1;order:1;height:1px;background:linear-gradient(90deg,#397694,#33718a33)}
+.orbit-book .poster-ledger span:last-child{order:2}
+.orbit-book .orbit-stage[data-enhanced]{isolation:isolate;width:100%;height:auto;min-height:0;aspect-ratio:1;box-sizing:border-box;overflow:visible;border:0;border-radius:50%;
+ background:radial-gradient(circle at center,#061727 0 25.8%,#0a2237 26.8%,#123c53 27.1%,#071c32 27.6%,#0a2941 33%,#103a52 39.5%,#0a2b44 40.3%,#051c34 47%,#0b3047 49.7%,transparent 50%);
+ box-shadow:inset 0 0 19px #3489b22d,0 0 25px -12px #227d9b8a}
+.orbit-stage[data-enhanced]:before{inset:1.1%;border-radius:50%;opacity:.31;mask-image:radial-gradient(circle at center,transparent 30%,#000 82%)}
+.orbit-book .orbit-dial{overflow:visible;z-index:0}
+.orbit-book .orbit-stage[data-enhanced] .poster-copy{width:53%;padding:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;align-content:center;line-height:1.13;text-shadow:0 2px 6px #031622}
+.orbit-book .poster-copy h2{margin:0 auto .5cqi;color:#fff;font-size:clamp(18px,5.45cqi,43px);line-height:.98;letter-spacing:-.055em;font-weight:780;}
+.orbit-book .poster-signature{color:#bbf6fc;font-size:1.34em;line-height:.77;letter-spacing:-.055em;margin:.07em auto .21em;text-shadow:0 0 14px #83e6ef40}
+.orbit-book .poster-intro{max-width:97%;font:650 clamp(10.5px,2.77cqi,18px)/1.14 var(--lab-sans);margin:0 auto 1.25cqi;color:#eff8ff;text-wrap:balance}
+.orbit-book .poster-lines{font:500 clamp(10.5px,2.43cqi,15px)/1.27 var(--lab-sans);color:#ccdfed}
+.orbit-book .poster-outro{max-width:85%;color:#96eaff;font:650 clamp(10.5px,2.47cqi,15px)/1.16 var(--lab-sans);margin:1.35cqi auto 0;text-wrap:balance}
+.orbit-book .orbit-photos {z-index:3;pointer-events:none}
+.orbit-book .orbit-print{--shape:polygon(5% 0,95% 0,100% 6%,100% 92%,93% 100%,5% 100%,0 94%,0 6%);filter:drop-shadow(0 1px 3px #010f20b0) drop-shadow(0 0 2px #40c4e0)}
+.orbit-book .orbit-mat{padding:1.5px;background:linear-gradient(140deg,#c8f9ff,#62c6ed 55%,#a6eab7);}
+.orbit-book .orbit-mat img{object-fit:cover;object-position:center;background:#102d41;padding:0}
+.orbit-book .shot-4 .orbit-mat img,.orbit-book .shot-5 .orbit-mat img,.orbit-book .shot-6 .orbit-mat img,.orbit-book .shot-7 .orbit-mat img{object-fit:contain;object-position:center;}
+.orbit-book .orbit-number{right:7%;bottom:4%;font:700 clamp(8px,1.58cqi,11px)/1.18 ui-monospace,monospace;text-shadow:0 1px 5px #001c31;border-radius:3px;padding:1px 3px;background:#052639c9;color:#ecfeff}
+.orbit-book .orbit-foot{margin:clamp(12px,2.7cqi,20px) max(3px,1.5%) 0;gap:9px}
+.orbit-book .orbit-open{border-radius:24px;padding:9px 14px}
+.orbit-book .orbit-pick p{max-width:19ch}
+@media (min-width:751px) and (max-width:1000px){.training-feature{grid-template-columns:minmax(0,1.26fr) minmax(0,.75fr);gap:clamp(20px,3vw,30px)}}
+@media(max-width:750px){.training-feature{display:grid;grid-template-columns:minmax(0,1fr);width:min(94%,570px);gap:32px}.training-index{padding-inline:1.5%}}
+@container(max-width:405px){.orbit-book .poster-outro{max-width:84%;font-size:clamp(10.5px,2.8cqi,12px)}.orbit-book .poster-intro{font-size:clamp(10.5px,2.9cqi,12px)}.orbit-book .poster-copy h2{font-size:clamp(18px,5.55cqi,23px)}}
+@container(max-width:335px){.orbit-book .poster-copy h2{font-size:17px}.orbit-book .poster-lines{line-height:1.18}.orbit-book .poster-outro{margin-top:3px}.orbit-book .poster-intro{margin-bottom:3px}.orbit-book .poster-signature{margin-bottom:.13em}}
+@container(max-width:405px){.orbit-book .orbit-stage[data-enhanced] .poster-copy{width:58%}.orbit-book .poster-outro{max-width:97%}}
+@container(max-width:335px){.orbit-book .orbit-stage[data-enhanced] .poster-copy{width:61%}.orbit-book .poster-intro{max-width:100%;margin-bottom:2px}.orbit-book .poster-outro{max-width:100%;margin-top:3px}.orbit-book .poster-copy h2{margin-bottom:0}.orbit-book .poster-signature{margin:.025em auto .1em}}
+/* Real photographic windows, larger than the original 7 prints. The rail can
+   expand into the surrounding blue space but the entire orbit remains on screen. */
+.training-feature{grid-template-columns:minmax(0,1.42fr) minmax(0,.82fr);gap:clamp(28px,5vw,75px)}
+.orbit-book .poster-ledger{margin-bottom:clamp(16px,6cqi,50px)}
+.orbit-book .orbit-foot{margin-top:clamp(16px,6cqi,50px)}
+.orbit-book .orbit-centreline{r:var(--circle-rail,413px)}
+.orbit-book .orbit-stitches{r:calc(var(--circle-rail,413px) - 10px)}
+.orbit-book .orbit-shot{--print-round:12%;--lift:1.08;--lean:0deg;pointer-events:none}
+.orbit-book .orbit-print{filter:drop-shadow(0 1px 3px #010f20b0) drop-shadow(0 0 2px #40c4e0);transform:rotate(0deg)}
+.orbit-book .orbit-mat,.orbit-book .orbit-mat img{border-radius:var(--print-round);clip-path:inset(0 round var(--print-round))}
+.orbit-book .orbit-mat{overflow:hidden;pointer-events:auto}
+.orbit-book .orbit-mat:after{clip-path:none;inset:auto 0 0;height:18%;background:linear-gradient(transparent,#082536a8)}
+.orbit-book .orbit-number{right:11%;bottom:6%;font-size:clamp(8px,1.36cqi,10px)}
+.orbit-book .orbit-shot:focus-visible .orbit-print{transform:scale(var(--lift));filter:drop-shadow(0 0 2px white) drop-shadow(0 0 5px #6ddfff)}
+@media (hover:hover) and (pointer:fine){.orbit-book .orbit-shot:hover .orbit-print{transform:scale(var(--lift))}}
+@media(min-width:751px) and (max-width:1000px){.training-feature{grid-template-columns:minmax(0,1.31fr) minmax(0,.75fr);gap:clamp(20px,3vw,30px)}}
+@media(max-width:750px){.training-feature{grid-template-columns:minmax(0,1fr);width:min(98%,590px)}}
+@container(max-width:610px){.orbit-book .orbit-shot{--print-round:29%}}
+@container(max-width:500px){.orbit-book .orbit-shot{--print-round:34%}.orbit-book .shot-2 .orbit-mat img{object-fit:contain;padding-top:5%}}
+@container(max-width:400px){.orbit-book .orbit-shot{--print-round:38%;--lift:1.055}}
+/* Original training negatives: keep native pixel dimensions as the upper bound.
+   The approved black-shirt crop is consciously smaller than the archival photos. */
+#photo-viewer .viewer-film{margin:.75rem 0;display:grid;place-items:center;min-height:0}
+#photo-viewer .viewer-film>.viewer-image{margin:0}
+#photo-viewer[data-training="true"]{width:min(94vw,870px);max-height:95svh;overflow:auto}
+#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,65svh,700px);background:#051726;border:1px solid #264a62;border-radius:10px;overflow:hidden}
+#photo-viewer[data-training="true"] .viewer-image{display:block;width:auto;height:auto;min-height:0;max-width:100%;max-height:100%;object-fit:contain;background:none;aspect-ratio:var(--photo-ratio,auto);}
+.viewer-source{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;margin:0 0 .45rem}
+.viewer-source[hidden],.viewer-variant[hidden]{display:none}
+.viewer-detail{color:#aacee1;font:550 .77rem/1.35 var(--lab-sans);font-variant-numeric:tabular-nums}
+.viewer-variant{min-height:40px;padding:.5rem .75rem;color:#c5f1ff;border:1px solid #40758f;background:#102f47;font:650 .78rem/1.18 var(--lab-sans);border-radius:20px;}
+.viewer-variant:is(:hover,:focus-visible){background:#224b62;color:white}
+@media(max-width:750px){#photo-viewer[data-training="true"]{width:calc(100vw - 16px)}#photo-viewer[data-training="true"] .viewer-film{height:clamp(140px,61svh,660px)}.viewer-source{align-items:flex-start}.viewer-variant{min-height:44px}}
+@media(max-height:560px){#photo-viewer[data-training="true"] .viewer-film{height:clamp(100px,48svh,370px)}}
+/* Filled throughout the transition and beyond. The image's nearest transparent
+   edge is 31% from its centre, so size for that *inked* radius, not the file box. */
+#portal .portal-stage,.after .realm-look,#portal .portal-wash .realm-look{background:#318c31}
+#portal .portal-stage,.after .realm-look{--ink-cover:max(248vw,248svh)}
+@supports(width:calc(1.76 * hypot(100vw,100svh))){
+ #portal .portal-stage,.after .realm-look{--ink-cover:calc(1.76 * hypot(100vw,100svh))}
+}
+#portal .portal-art{top:50%;left:50%;width:var(--ink-cover);max-width:none;}
+#portal .organic-ink{filter:none;}
+.after .realm-vortex,#portal .portal-wash .realm-vortex{width:var(--ink-cover);opacity:.94;filter:none}
+.after .realm-look:after,#portal .portal-wash .realm-look:after{background:none}
+#portal .portal-guide{width:max-content;max-width:calc(100% - 32px);padding:clamp(13px,1.7vh,21px) clamp(17px,2.6vw,42px);bottom:clamp(21px,4.1vh,52px);border:1px solid #a2dc7c8f;border-radius:25px;background:linear-gradient(125deg,#06291bed,#0a3925e8);box-shadow:0 8px 26px #103d2540;color:#fff;gap:.45rem;text-shadow:none}
+#portal .portal-guide h2{font-size:clamp(30px,min(4.35vw,6.9vh),64px);color:#fff}
+#portal .portal-guide h2 em{color:#c6ff81}
+#portal .portal-marks{color:#e1f7e9}.portal-marks>span{display:inline-block;background:#093926eb;color:#dcf7dc;border-radius:14px;padding:.42rem .65rem;letter-spacing:.13em}
+#portal .portal-marks:after{display:none}
+.after .quiet-title:before,.after .content>.eyebrow:before{inset:-.14em -.3em -.15em -.25em;background:#092e22ed;border-radius:.32em}
+.after .gallerygrid figcaption,.after .gallerygrid figcaption a{color:#eafee7;text-shadow:none}
+.after .gallerygrid figcaption{width:fit-content;padding:3px 8px;margin:3px 0 0;border-radius:5px;background:#0b3227ed}
+.after .album{background:#123a2cf3}.after .contact{background:#0d3528f6}
+@media(max-width:750px){#portal .portal-guide{bottom:clamp(76px,10.5svh,99px);gap:.33rem;max-width:calc(100% - 20px);padding:13px 15px 15px;border-radius:19px}#portal .portal-guide p:not(.section-label){font-size:.87rem}#portal .portal-marks{left:3%;right:3%}}
+@media(max-height:520px) and (min-width:600px){#portal .portal-guide{bottom:8px;gap:.18rem;padding:7px 18px;border-radius:14px}}
+@media (max-width:350px){.training-feature{width:98%}.training-index{padding-inline:3%}}
+@container(max-width:345px){.orbit-book .poster-intro{max-width:90%}.orbit-book .poster-outro{max-width:100%}.orbit-book .orbit-stage[data-enhanced] .poster-copy{transform:translate(-50%,-50%) scale(.97)}}
+/* An anchor into this full-screen stage shouldn't leave a strip from the price list. */
+#portal{scroll-margin-block-start:-72px}
+@media(prefers-reduced-motion:reduce){#portal{height:max(460px,100svh)}}
+
+/* Training only. The existing hand-painted portal texture is oval; its ink
+   covers about 3/4 of its file width. Restore a round silhouette here. */
+.orbit-stage:not([data-enhanced]) .orbit-window{display:none}
+.orbit-window{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:50%;isolation:isolate}
+.orbit-book .orbit-stage[data-enhanced]{
+  background:radial-gradient(circle,#062335 24%,#093345 48%,#07283a 55%,#051b2e 69%,transparent 71%);
+  box-shadow:inset 0 0 24px #48b6ab27,0 0 32px -10px #48d58d35
+}
+.orbit-vortex{
+  position:absolute;inset:0;pointer-events:none;isolation:isolate;
+  border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle,#8cff47 10%,#65ed5638 55%,transparent 70%);
+}
+.orbit-ink{
+  position:absolute;inset:2% -13%;
+  background:url("assets/portal-organic.webp") center / 100% 100% no-repeat
+}
+/* Keep a deep, still reading area over the moving surface. */
+.orbit-vortex::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle,#031b28f7 0%,#062532f0 28%,#032a31dc 37%,
+    #0635328a 43%,#0d473128 50%,transparent 58%,#05293b6e 68%,#05253a 71%)
+}
+.orbit-book .orbit-dial{opacity:.64}
+.orbit-book .poster-copy .poster-signature{color:#c3ff8c;text-shadow:0 0 15px #8cff5644}
+.orbit-book .poster-copy .poster-outro{color:#ccffbe}
+.orbit-book .orbit-mat{background:linear-gradient(143deg,#e1faff,#78dff0 45%,#cfff89)}
+.orbit-book .orbit-print{filter:drop-shadow(0 2px 6px #041e2fbf) drop-shadow(0 0 2px #82f2db)}
+@media(prefers-reduced-motion:no-preference){
+  .orbit-ink{animation:training-tide 28s linear infinite paused}
+  .orbit-stage[data-moving="true"] .orbit-ink{animation-play-state:running}
+  .orbit-stage[data-entrance] .orbit-mat{pointer-events:none}
+  .orbit-stage[data-entrance="seed"] .orbit-photos,
+  .orbit-stage[data-entrance="seed"] .poster-copy,
+  .orbit-stage[data-entrance="seed"] .orbit-vortex::after{opacity:0}
+  .orbit-stage[data-entrance="seed"] .orbit-vortex{transform:scale(.115) rotate(-132deg)}
+  .orbit-stage[data-entrance="seed"] .orbit-dial{opacity:.12}
+  .orbit-stage[data-entrance="opening"] .orbit-vortex{animation:training-bloom 1150ms both}
+  .orbit-stage[data-entrance="opening"] .orbit-vortex::after{animation:training-shade 655ms 410ms ease-out both}
+  .orbit-stage[data-entrance="opening"] .orbit-dial{animation:training-bezel 1050ms 335ms both}
+  .orbit-stage[data-entrance="opening"] .poster-copy{animation:training-letterpress 630ms 795ms cubic-bezier(.15,.55,.3,1) both}
+}
+@keyframes training-tide{to{transform:rotate(360deg)}}
+@keyframes training-bloom{
+  0%{transform:scale(.115) rotate(-132deg);animation-timing-function:cubic-bezier(.3,0,.7,.25)}
+  30%{transform:scale(.37) rotate(-87deg);animation-timing-function:cubic-bezier(.15,.56,.27,1)}
+  70%{transform:scale(1) rotate(-8deg);animation-timing-function:ease-out}
+  84%{transform:scale(.976) rotate(-3deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@keyframes training-shade{from{opacity:0}to{opacity:1}}
+@keyframes training-bezel{
+  from{opacity:.12;transform:scale(.34) rotate(-72deg)}
+  to{opacity:.64;transform:scale(1) rotate(0)}
+}
+@keyframes training-letterpress{
+  0%{opacity:0;clip-path:circle(0% at center)}
+  45%{opacity:.97}
+  100%{opacity:1;clip-path:circle(80% at center)}
+}
