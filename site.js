@@ -112,7 +112,7 @@ const stage = gate.querySelector('.portal-stage');
 const world=gate.closest('.world');
 const sky=world.querySelector('.portal-plane');
 const lens=sky.querySelector('.portal-art');
-const gateGuide=gate.querySelector('.portal-guide'),gateMarks=gate.querySelector('.portal-marks');
+const gateGuide=gate.querySelector('.portal-guide');
 const realm = document.querySelector('.after');
 const html = document.documentElement;
 const mobile = matchMedia('(max-width:750px)');
@@ -122,7 +122,9 @@ const chapterLinks = [...chapters.querySelectorAll('a')];
 const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href')));
 const contacts = document.querySelector('#contacts');
 let gateVisible=true,realmVisible=false,pending=false;
+const progress = document.querySelector(".scroll-progress");
 function updateWorld() {
+  progress.style.transform = "scaleX(" + Math.max(0, Math.min(1, scrollY / Math.max(1, html.scrollHeight - innerHeight))) + ")";
   pending=false;
   const canMove=!reduced.matches && !document.hidden;
   gate.classList.toggle('is-running',gateVisible && canMove);
@@ -139,7 +141,7 @@ function updateWorld() {
   // Bake the full-cover width into the element only once per viewport size:
   // all travel is a transform and the very same image stays behind the footer.
   const w=sky.clientWidth,h=sky.clientHeight,cover=Math.ceil(1.76*Math.hypot(w,h));
-  const upper=gateMarks.offsetTop+gateMarks.offsetHeight,lower=gateGuide.offsetTop;
+  const upper=Math.min(h * .16, 84),lower=gateGuide.offsetTop;
   const far=Math.max(64,Math.min(w*.35,h*.23,(lower-upper)*.59));
   const lift=Math.max(h*.05,Math.min(h*.26,(h-lower-upper)/2));
   const size=Math.pow(far/cover,1-dolly);

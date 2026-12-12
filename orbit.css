@@ -13,11 +13,9 @@
 }
 @keyframes opening-stream{from{stroke-dashoffset:230}to{stroke-dashoffset:-770}}
 @keyframes opening-cross{from{stroke-dashoffset:-240}to{stroke-dashoffset:760}}
-
 /* Upright, documentary photo prints travel around a stationary typeset panel.
    The no-script composition keeps four actual image links in the four corners. */
 .orbit-book{padding:clamp(6px,1.65cqi,12px);background:linear-gradient(145deg,#12344c,#041726 57%,#0d2d45);border-color:#4285a0}
-.orbit-book .poster-ledger{margin:4px 6px 9px;font-size:clamp(8px,1.72cqi,10px);letter-spacing:.13em}
 .orbit-stage{position:relative;isolation:isolate;width:100%;height:clamp(520px,132cqi,798px);overflow:hidden;border:1px solid #2e607b;border-radius:clamp(8px,2cqi,15px);
  background:radial-gradient(ellipse at 9% 12%,#10628a61,transparent 28%),radial-gradient(ellipse at 97% 83%,#0d609868,transparent 34%),radial-gradient(ellipse at 54% 46%,#0c273e 0,#061b30 49%,#092a40 82%,#0c324a)}
 .orbit-stage:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.29;
@@ -49,7 +47,6 @@
 @media(max-width:350px){.orbit-book .poster-copy{width:60%}.orbit-stage{height:530px}}
 @media(prefers-reduced-motion:reduce){.opening-flow use,.orbit-print{animation:none!important;transition:none!important}}
 [data-manual-pause="true"] .orbit-print{transition:none}
-
 /* An animated light pass gives the original, painted streams depth without moving the
    outside sky, dog, glasses, pocket pen, blue comb or collar. */
 .opening-tide{transform-origin:898px 485px}
@@ -62,7 +59,6 @@
 /* The hair in the standing shot is right at the top of the original frame. Give it
    room instead of centre-cropping the top of the head. */
 .shot-1 .orbit-mat img{object-fit:contain;object-position:50% 75%;box-sizing:border-box;padding-top:4%;background:#102b3c}
-
 /* Seven approved prints, all live on one route. The navigation below the
    piece stays still, so no visitor has to aim at a moving photograph. */
 .orbit-foot{margin:8px 3px 1px}

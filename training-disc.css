@@ -1,9 +1,6 @@
 /* The training notebook is a round instrument, not a rectangular poster. */
 .training-feature{grid-template-columns:minmax(0,1.3fr) minmax(0,.84fr);gap:clamp(28px,6.5vw,97px)}
 .training-poster.orbit-book{align-self:center;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
-.orbit-book .poster-ledger{margin:0 max(6px,3%) 10px;display:flex;align-items:center;gap:12px;line-height:1.5;color:#98cbe2;font-weight:650}
-.orbit-book .poster-ledger:after{content:"";flex:1;order:1;height:1px;background:linear-gradient(90deg,#397694,#33718a33)}
-.orbit-book .poster-ledger span:last-child{order:2}
 .orbit-book .orbit-stage[data-enhanced]{isolation:isolate;width:100%;height:auto;min-height:0;aspect-ratio:1;box-sizing:border-box;overflow:visible;border:0;border-radius:50%;
  background:radial-gradient(circle at center,#061727 0 25.8%,#0a2237 26.8%,#123c53 27.1%,#071c32 27.6%,#0a2941 33%,#103a52 39.5%,#0a2b44 40.3%,#051c34 47%,#0b3047 49.7%,transparent 50%);
  box-shadow:inset 0 0 19px #3489b22d,0 0 25px -12px #227d9b8a}
@@ -33,7 +30,6 @@
 /* Real photographic windows, larger than the original 7 prints. The rail can
    expand into the surrounding blue space but the entire orbit remains on screen. */
 .training-feature{grid-template-columns:minmax(0,1.42fr) minmax(0,.82fr);gap:clamp(28px,5vw,75px)}
-.orbit-book .poster-ledger{margin-bottom:clamp(16px,6cqi,50px)}
 .orbit-book .orbit-foot{margin-top:clamp(16px,6cqi,50px)}
 .orbit-book .orbit-centreline{r:var(--circle-rail,413px)}
 .orbit-book .orbit-stitches{r:calc(var(--circle-rail,413px) - 10px)}
@@ -67,20 +63,17 @@
 #portal .portal-guide{width:max-content;max-width:calc(100% - 32px);padding:clamp(13px,1.7vh,21px) clamp(17px,2.6vw,42px);bottom:clamp(21px,4.1vh,52px);border:1px solid #a2dc7c8f;border-radius:25px;background:linear-gradient(125deg,#06291bed,#0a3925e8);box-shadow:0 8px 26px #103d2540;color:#fff;gap:.45rem;text-shadow:none}
 #portal .portal-guide h2{font-size:clamp(30px,min(4.35vw,6.9vh),64px);color:#fff}
 #portal .portal-guide h2 em{color:#c6ff81}
-#portal .portal-marks{color:#e1f7e9}.portal-marks>span{display:inline-block;background:#093926eb;color:#dcf7dc;border-radius:14px;padding:.42rem .65rem;letter-spacing:.13em}
-#portal .portal-marks:after{display:none}
-.after .quiet-title:before,.after .content>.eyebrow:before{inset:-.14em -.3em -.15em -.25em;background:#092e22ed;border-radius:.32em}
+.after .quiet-title:before{inset:-.14em -.3em -.15em -.25em;background:#092e22ed;border-radius:.32em}
 .after .gallerygrid figcaption,.after .gallerygrid figcaption a{color:#eafee7;text-shadow:none}
 .after .gallerygrid figcaption{width:fit-content;padding:3px 8px;margin:3px 0 0;border-radius:5px;background:#0b3227ed}
 .after .album{background:#123a2cf3}.after .contact{background:#0d3528f6}
-@media(max-width:750px){#portal .portal-guide{bottom:clamp(76px,10.5svh,99px);gap:.33rem;max-width:calc(100% - 20px);padding:13px 15px 15px;border-radius:19px}#portal .portal-guide p:not(.section-label){font-size:.87rem}#portal .portal-marks{left:3%;right:3%}}
+@media(max-width:750px){#portal .portal-guide{bottom:clamp(76px,10.5svh,99px);gap:.33rem;max-width:calc(100% - 20px);padding:13px 15px 15px;border-radius:19px}#portal .portal-guide p{font-size:.87rem}}
 @media(max-height:520px) and (min-width:600px){#portal .portal-guide{bottom:8px;gap:.18rem;padding:7px 18px;border-radius:14px}}
 @media (max-width:350px){.training-feature{width:98%}.training-index{padding-inline:3%}}
 @container(max-width:345px){.orbit-book .poster-intro{max-width:90%}.orbit-book .poster-outro{max-width:100%}.orbit-book .orbit-stage[data-enhanced] .poster-copy{transform:translate(-50%,-50%) scale(.97)}}
 /* An anchor into this full-screen stage shouldn't leave a strip from the price list. */
 #portal{scroll-margin-block-start:-72px}
 @media(prefers-reduced-motion:reduce){#portal{height:max(460px,100svh)}}
-
 /* Training only. The existing hand-painted portal texture is oval; its ink
    covers about 3/4 of its file width. Restore a round silhouette here. */
 .orbit-stage:not([data-enhanced]) .orbit-window{display:none}
@@ -152,7 +145,6 @@
   45%{opacity:.97}
   100%{opacity:1;clip-path:circle(80% at center)}
 }
-
 /* Keep the four-thirds tiles: move the camera up for the two tall portraits. */
 .after .gallerygrid img[src="05-services.jpg"]{object-position:50% 24%}
 .after .gallerygrid img[src="06-services.jpg"]{object-position:50% 27%}

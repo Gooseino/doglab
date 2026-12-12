@@ -1,0 +1,57 @@
+.viewer-top { justify-content:flex-end }
+.portal-action:focus-visible { outline:3px solid #b7ef72; outline-offset:4px }
+.portal-action:active { filter:brightness(1.22) }
+.action-vortex {
+  position:fixed; z-index:9999; pointer-events:none; aspect-ratio:1;
+  translate:-50% -50%; border-radius:50%;
+  background:url("assets/portal-organic.webp") center/145% no-repeat,
+             radial-gradient(circle,#d2ff68,#5feb35 34%,transparent 68%);
+  filter:drop-shadow(0 0 7px #82ff5288);
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-manual-pause="true"]) .portal-action {
+    transition:translate .24s cubic-bezier(.2,.8,.25,1.35),scale .14s,
+      box-shadow .22s,color .2s,background-color .2s,filter .18s;
+  }
+  .portal-action:active { scale:.94 }
+  @media (hover:hover) and (pointer:fine) {
+    html:not([data-manual-pause="true"]) .portal-action:hover {
+      translate:var(--magnet-x,0px) var(--magnet-y,-2px);
+      filter:drop-shadow(0 0 7px #69eaff55) brightness(1.12);
+    }
+    :is(.book,.button,.quick-book,.filters button,.orbit-open,.gate-actions a,.pair-zoom,#more).portal-action:hover {
+      background-image:radial-gradient(85px circle at var(--light-x,50%) var(--light-y,50%),#ffffff50,transparent);
+      box-shadow:inset 0 0 0 1px #b4fcff88,0 0 18px #42caff30;
+    }
+    .primary span,.gate-actions a span { transition:translate .2s }
+    .primary:hover span,.gate-actions a:hover span { translate:0 4px }
+    .row { transition:background-color .2s }
+    .row:hover { background-color:#5be6ff0b }
+    .row:hover .rate-value b { color:var(--cyan) }
+  }
+}
+.scroll-progress {
+  position:fixed; z-index:12; inset:0 0 auto; height:2px; pointer-events:none;
+  transform-origin:left; transform:scaleX(0);
+  background:linear-gradient(90deg,#5be6ff,#b7ef72);
+}
+.price-end { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:22px }
+.price-end .muted { margin:0 }
+.price-end .button { font-size:.94rem }
+.visit-address .copy-address { margin:8px 0 0; color:#e4ffbd; border-color:#aff49275; background:#0b3529 }
+@media (max-width:400px) {
+  .filters { gap:4px; display:grid; grid-template-columns:1fr 1.36fr 1.13fr }
+  .filters button { padding:8px 2px; font-size:clamp(12px,3.55vw,14px); min-height:44px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-inner .intro,.hero-actions { animation:lab-rise .52s .08s backwards }
+  .hero-actions { animation-delay:.18s }
+  .goal-list details[open] p { animation:lab-rise .24s backwards }
+  .compare-line span { transition:scale .18s,box-shadow .18s }
+  .compare-frame:is(:hover,:focus-within) .compare-line span {
+    scale:1.08; box-shadow:0 0 20px #b7ef72aa;
+  }
+  .gallerygrid a img,.film a img { transition:scale .38s cubic-bezier(.2,.7,.25,1) }
+  :is(.gallerygrid,.film) a:is(:hover,:focus-visible) img { scale:1.045 }
+}
+@keyframes lab-rise { from { opacity:0; translate:0 10px } }
