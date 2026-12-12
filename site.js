@@ -161,54 +161,92 @@ if(big&&typeof big.showModal==='function'){
  });
 }
 
-/* Each album keeps its own sequence; ordinary links still work without dialog support. */
-const viewer = document.querySelector('#photo-viewer');
-if (viewer && typeof viewer.showModal === 'function') {
-  const full = viewer.querySelector('.viewer-image');
-  const caption = viewer.querySelector('.viewer-caption');
-  const close = viewer.querySelector('.viewer-close');
-  const [back,forward] = viewer.querySelectorAll('.viewer-nav button');
-  let group = [], frame = 0, trigger = null;
-  function show(next) {
-    frame = (next + group.length) % group.length;
-    const link = group[frame], thumb = link.querySelector('img');
-    full.src = link.href;
-    full.alt = thumb ? thumb.alt : '';
-    caption.textContent = (frame+1) + ' / ' + group.length + (full.alt ? ' · ' + full.alt : '');
-    back.disabled = forward.disabled = group.length < 2;
+/* Keep the four natural source photos and their order independent of the current
+ * thumbnail arrangement. The three thumbnail slots stay operable with a keyboard. */
+const portrait=document.querySelector('.portrait-book');
+const major=portrait.querySelector('.training-main-photo');
+const smaller=[...portrait.querySelectorAll('.training-thumb')];
+function photoFrom(link){
+  const picture=link.querySelector('img');
+  return {href:link.href,src:picture.getAttribute('src'),alt:picture.alt,
+    width:picture.getAttribute('width'),height:picture.getAttribute('height'),
+    title:link.dataset.photoTitle||'',order:Number(link.dataset.photoOrder)||0};
+}
+const trainingPhotos=[major,...smaller].map(photoFrom).sort((a,b)=>a.order-b.order);
+let featured=0;
+function paintShot(link,rec,isMain){
+  const img=link.querySelector('img');
+  link.href=rec.src;
+  link.dataset.photoOrder=String(rec.order);
+  link.dataset.photoTitle=rec.title;
+  link.setAttribute('aria-label',(isMain?'Увеличить':'Показать')+' кадр '+rec.order+' из '+trainingPhotos.length+': '+rec.title);
+  img.setAttribute('width',rec.width);img.setAttribute('height',rec.height);
+  img.alt=rec.alt;img.src=rec.src;
+  if(!isMain)link.querySelector('span').textContent=rec.title;
+}
+function primaryClick(event){
+  return !event.defaultPrevented && event.button===0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+}
+smaller.forEach(link=>{
+  link.setAttribute('role','button');
+  link.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();link.click();}});
+  link.addEventListener('click',event=>{
+    if(!primaryClick(event))return;
+    event.preventDefault();
+    const previous=featured;
+    featured=Number(link.dataset.photoOrder)-1;
+    paintShot(major,trainingPhotos[featured],true);
+    paintShot(link,trainingPhotos[previous],false);
+    portrait.querySelector('.shot-status span').textContent='Кадр '+(featured+1)+' из '+trainingPhotos.length;
+    portrait.querySelector('.shot-status strong').textContent=trainingPhotos[featured].title;
+  });
+});
+
+/* The enlarged photo keeps the original album order; a contact thumbnail also
+ * enlarges without opening the map or any external service. No-JS links stay real. */
+const viewer=document.querySelector('#photo-viewer');
+if(viewer && typeof viewer.showModal==='function'){
+  const full=viewer.querySelector('.viewer-image'),caption=viewer.querySelector('.viewer-caption'),
+    close=viewer.querySelector('.viewer-close'),[back,forward]=viewer.querySelectorAll('.viewer-nav button');
+  let group=[],index=0,trigger=null;
+  function show(next){
+    index=(next+group.length)%group.length;
+    const picture=group[index];full.src=picture.href;full.alt=picture.alt;
+    caption.textContent='Кадр '+(index+1)+' из '+group.length+(full.alt?' · '+full.alt:'');
+    back.disabled=forward.disabled=group.length<2;
   }
-  document.querySelectorAll('.film, .gallerygrid, .training-poster').forEach(album => {
-    album.addEventListener('click', event => {
-      const link = event.target.closest('a[href]');
-      if (!link || !album.contains(link) || !link.querySelector('img') || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      group = [...album.querySelectorAll('a[href]')].filter(a => !a.closest('[hidden]'));
-      const i = group.indexOf(link);
-      if (i < 0) return;
-      trigger = link;
-      viewer.dataset.world=album.classList.contains('training-poster')?'blue':'green';
-      show(i);
-      viewer.showModal();
-      document.body.classList.add('viewer-open');
+  function openView(link,photos,initial,world){
+    group=photos;trigger=link;viewer.dataset.world=world;show(initial);
+    viewer.showModal();document.body.classList.add('viewer-open');
+  }
+  major.addEventListener('click',event=>{
+    if(!primaryClick(event))return;
+    event.preventDefault();openView(major,trainingPhotos,featured,'blue');
+  });
+  document.querySelectorAll('.film,.gallerygrid,.arrival-photo').forEach(album=>{
+    album.addEventListener('click',event=>{
+      const link=event.target.closest('a[href]');
+      if(!link||!album.contains(link)||!link.querySelector('img')||!primaryClick(event))return;
+      const links=[...album.querySelectorAll('a[href]')].filter(a=>!a.closest('[hidden]'));
+      const i=links.indexOf(link);if(i<0)return;
+      event.preventDefault();openView(link,links.map(photoFrom),i,'green');
     });
   });
-  close.addEventListener('click', () => viewer.close());
-  back.addEventListener('click', () => show(frame - 1));
-  forward.addEventListener('click', () => show(frame + 1));
-  viewer.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault(); show(frame + (event.key === 'ArrowLeft' ? -1 : 1));
+  close.addEventListener('click',()=>viewer.close());
+  back.addEventListener('click',()=>show(index-1));forward.addEventListener('click',()=>show(index+1));
+  viewer.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();show(index+(event.key==='ArrowLeft'?-1:1));
     }
   });
-  viewer.addEventListener('click', event => {
-    if (event.target !== viewer) return;
-    const r = viewer.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) viewer.close();
+  viewer.addEventListener('click',event=>{
+    if(event.target!==viewer)return;
+    const r=viewer.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)viewer.close();
   });
-  viewer.addEventListener('close', () => {
-    document.body.classList.remove('viewer-open');
-    full.removeAttribute('src'); full.alt = '';
-    if (trigger && trigger.isConnected) trigger.focus({preventScroll:true});
+  viewer.addEventListener('close',()=>{
+    document.body.classList.remove('viewer-open');full.removeAttribute('src');full.alt='';
+    if(trigger&&trigger.isConnected)trigger.focus({preventScroll:true});
   });
 }
 
