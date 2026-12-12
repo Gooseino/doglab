@@ -18,14 +18,14 @@
 }
 .pack-art {
   position:absolute;inset:0;pointer-events:none;overflow:hidden;
-  mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent);
+  mask-image:linear-gradient(to right,transparent,black 2% 98%,transparent);
 }
 .pack {
   width:100%;position:absolute;left:50%;bottom:0;translate:-50% 0;
   pointer-events:none;mask-image:linear-gradient(black 88%,transparent);
 }
 #contacts .last-call .primary {
-  position:absolute;left:50%;top:24%;translate:-50% -50%;transform:none;
+  position:absolute;left:50%;top:19%;translate:-50% -50%;transform:none;
   display:inline-flex;gap:.55em;white-space:nowrap;align-items:center;
   padding:0 1.35em;height:clamp(56px,6.2vw,78px);border:2px solid #eeffbf;
   background:linear-gradient(175deg,#e8ffa1,#a5ff43 70%);color:#082f25;
@@ -34,32 +34,40 @@
 }
 #contacts .last-call .primary svg {width:1.35em;height:1.35em}
 #contacts .last-call .primary:is(:hover,:focus-visible) {filter:brightness(1.13);box-shadow:0 3px 0 #65aa2d,0 0 35px #c5ff02,0 0 78px #9fff51}
-@media(max-width:900px){
+@media(max-width:1000px){
   .pack-stage {height:clamp(248px,38vw,340px)}
-  .pack {width:max(100%,680px)}
-  #contacts .last-call .primary {top:21%}
+  .pack {width:100%}
+  #contacts .last-call .primary {top:18%}
+}
+@media(max-width:750px){
+  .pack-art {margin-inline:-5vw;mask-image:none}
+  .pack .outer-fan {display:none}
+  .pack {width:125%}
+  .pack-stage {height:47vw}
 }
 @media(max-width:530px){
-  .pack-stage {height:222px}
-  .pack-art {margin-inline:-5vw;mask-image:none}
-  .pack {width:600px}
+  .pack-stage {height:234px}
+  .pack {width:570px}
   #contacts .last-call .primary {font-size:15px;top:22%;padding-inline:1em}
 }
+.fan-lids {opacity:0}
 @media(prefers-reduced-motion:no-preference){
-  .pack-stage.live .pup {animation:eager var(--pace) ease-in-out var(--delay) infinite}
+  .pack-stage.live .fan {animation:eager var(--pace) ease-in-out var(--delay) infinite;transition:translate .3s ease-out}
   .pack-stage.live .reach {animation:stretch var(--pace) ease-in-out var(--delay) infinite}
-  .pack-stage.live .eyes {transform-origin:5px -14px;animation:blink 4.9s var(--delay) infinite}
+  .pack-stage.live .fingers {animation:beckon .92s ease-in-out var(--delay) infinite alternate}
+  .pack-stage.live .fan-eyes {animation:fan-blink var(--blink) steps(1) var(--delay) infinite}
+  .pack-stage.live .fan-lids {animation:fan-lids var(--blink) steps(1) var(--delay) infinite}
   .pack-stage.live .twinkle {animation:glint 1.9s var(--delay) ease-in-out infinite}
-  .pack-stage.live .head {transition:translate .28s}
-  .pack-stage.live:has(.primary:is(:hover,:focus-visible,.folding)) .head {translate:4px -11px}
-  .pack-stage.live:has(.primary:is(:hover,:focus-visible,.folding)) .reach {translate:0 -16px}
+  .pack-stage.live:has(.primary:is(:hover,:focus-visible,.folding)) .fan {translate:2px -16px}
   .pack-stage.live .primary:before {
     content:"";position:absolute;inset:-3px;border-radius:inherit;
     box-shadow:0 0 19px #baff4c;pointer-events:none;animation:signal 2.4s infinite ease-out
   }
 }
-@keyframes eager {50%{transform:translateY(-13px) rotate(3deg)}}
-@keyframes stretch {0%,100%{transform:rotate(6deg) scaleY(.9)}50%{transform:rotate(-5deg) scaleY(1.36)}}
-@keyframes blink {0%,43%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes eager {50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes stretch {0%,100%{transform:rotate(4deg) scaleY(.92)}50%{transform:rotate(-2deg)}}
+@keyframes beckon {from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+@keyframes fan-blink {0%,48%{opacity:1}46%{opacity:0}}
+@keyframes fan-lids {0%,48%{opacity:0}46%{opacity:1}}
 @keyframes glint {50%{opacity:.12}}
 @keyframes signal {0%{opacity:.95}75%,100%{opacity:0;inset:-20px}}
