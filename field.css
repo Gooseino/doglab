@@ -54,36 +54,17 @@ html{scroll-padding-top:72px}
 .compare-frame{position:relative;isolation:isolate;overflow:hidden;--split:50%;width:100%;aspect-ratio:4/5;outline:1px solid #89ac83;border-radius:12px;background:#0d2f23;box-shadow:0 7px 25px #05251c88}
 .compare-frame:focus-within{outline:3px solid #d6ff9e;outline-offset:4px}
 .compare-before,.compare-range{position:absolute;inset:0;width:100%;height:100%}
-/* Two independent windows onto the same original 750 × 821 plate. Keep the source aspect ratio. */
-.compare-img{position:absolute;display:block;pointer-events:none;user-select:none;max-width:none;height:auto;
- width:calc(100% * 750 / var(--crop-w));top:0;transform:translateY(calc(-100% * var(--crop-y) / 821));
- left:calc(-100% * var(--crop-x) / var(--crop-w) + var(--pan,0) * (var(--split) - var(--edge,0%)))}
-#pair-before{--edge:100%}
-/* The collages contain narrow tilted prints. Let the original portraits stay at a
-   smaller scale; only the side margins use a soft backdrop from the same plate.
-   The edge fades follow the sloping borders and the arrow between the prints. */
-.compare-frame::before,.compare-frame .compare-before::before{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:var(--plate,url(photos/work12.webp)) 78.4% 46%/356% 213% no-repeat;
- filter:blur(17px) brightness(.28) saturate(.35);transform:scale(1.07)}
-.compare-frame .compare-before::before{background-position:10% 47%;filter:blur(19px) brightness(.67) saturate(.50)}
-.compare-frame:not([data-portrait])::before{background-position:82.5% 48%;filter:blur(23px) brightness(.63) saturate(.55)}
-.compare-frame:not([data-portrait]) .compare-before::before{background-position:14% 48%;filter:blur(22px) brightness(.73) saturate(.61)}
-.compare-frame:not([data-portrait]) .compare-img{
- -webkit-mask:var(--matte) center/100% 100% no-repeat;
- mask:var(--matte) center/100% 100% no-repeat}
-.compare-frame[data-portrait] #pair-before{
- mask-image:linear-gradient(85deg,transparent 10.25%,black 13.1%),linear-gradient(90deg,black 35%,transparent 38%);
- mask-composite:intersect}
-.compare-frame[data-portrait] #pair-after{
- mask-image:linear-gradient(96deg,black 82.2%,transparent 84.7%),linear-gradient(90deg, transparent 50%,black 52%),
- radial-gradient(ellipse 9.35% 4.45% at 48% 45.1%,transparent 100%,black 151%);
- mask-composite:intersect}
-@supports not (mask-composite:intersect){
- .compare-frame[data-portrait] #pair-before{clip-path:inset(0 62% 0 8.5%)}
- .compare-frame[data-portrait] #pair-after{clip-path:inset(0 13.5% 0 57%)}
-}
+/* Keep each portrait centred in its visible part of the frame. The two
+   unmodified photographs sit on the same plain mat, without a blurred copy. */
+.compare-frame,.compare-before{background:#0d2f23}
 .compare-before{clip-path:inset(0 calc(100% - var(--split)) 0 0);overflow:hidden}
+.compare-img{position:absolute;display:block;pointer-events:none;user-select:none;max-width:none;height:auto;
+ width:calc(100% * 750 / var(--window));
+ left:calc(50% + (var(--split) - var(--edge,0%)) * var(--pan) - 100% * (var(--photo-x) + var(--photo-w) / 2) / var(--window));
+ top:50%;transform:translateY(calc(-100% * (var(--photo-y) + var(--photo-h) / 2) / 821));
+ clip-path:inset(calc(100% * var(--photo-y) / 821) calc(100% * (750 - var(--photo-x) - var(--photo-w)) / 750)
+   calc(100% * (821 - var(--photo-y) - var(--photo-h)) / 821) calc(100% * var(--photo-x) / 750) round 5px)}
+#pair-before{--edge:100%}
 .compare-line{pointer-events:none;position:absolute;inset-block:0;left:var(--split);width:2px;background:#efffdb;box-shadow:0 0 3px #163421;transform:translateX(-1px)}
 .compare-line span{display:grid;place-items:center;position:absolute;top:88%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#c9fa87;color:#193e24;font:700 1.3rem/1 Arial;letter-spacing:.02em;border:2px solid #f1ffdd;box-shadow:0 2px 8px #122c2188}
 .pair-tag{position:absolute;top:10px;padding:4px 10px 5px;border-radius:20px;pointer-events:none;font:650 .72rem/1.15 var(--lab-sans);color:white;background:#122e24dc;border:1px solid #ccedbd80}
