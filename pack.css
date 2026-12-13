@@ -36,38 +36,23 @@
 #contacts .last-call .primary:is(:hover,:focus-visible) {filter:brightness(1.13);box-shadow:0 3px 0 #65aa2d,0 0 35px #c5ff02,0 0 78px #9fff51}
 @media(max-width:1000px){
   .pack-stage {height:clamp(248px,38vw,340px)}
-  .pack {width:100%}
   #contacts .last-call .primary {top:18%}
 }
 @media(max-width:750px){
   .pack-art {margin-inline:-5vw;mask-image:none}
-  .pack .outer-fan {display:none}
-  .pack {width:125%}
   .pack-stage {height:47vw}
 }
 @media(max-width:530px){
   .pack-stage {height:234px}
-  .pack {width:570px}
+  .pack {bottom:clamp(0px,106px - 24vw,34px)}
   #contacts .last-call .primary {font-size:15px;top:22%;padding-inline:1em}
 }
-.fan-lids {opacity:0}
 @media(prefers-reduced-motion:no-preference){
-  .pack-stage.live .fan {animation:eager var(--pace) ease-in-out var(--delay) infinite;transition:translate .3s ease-out}
-  .pack-stage.live .reach {animation:stretch var(--pace) ease-in-out var(--delay) infinite}
-  .pack-stage.live .fingers {animation:beckon .92s ease-in-out var(--delay) infinite alternate}
-  .pack-stage.live .fan-eyes {animation:fan-blink var(--blink) steps(1) var(--delay) infinite}
-  .pack-stage.live .fan-lids {animation:fan-lids var(--blink) steps(1) var(--delay) infinite}
   .pack-stage.live .twinkle {animation:glint 1.9s var(--delay) ease-in-out infinite}
-  .pack-stage.live:has(.primary:is(:hover,:focus-visible,.folding)) .fan {translate:2px -16px}
   .pack-stage.live .primary:before {
     content:"";position:absolute;inset:-3px;border-radius:inherit;
     box-shadow:0 0 19px #baff4c;pointer-events:none;animation:signal 2.4s infinite ease-out
   }
 }
-@keyframes eager {50%{transform:translateY(-10px) rotate(1.5deg)}}
-@keyframes stretch {0%,100%{transform:rotate(4deg) scaleY(.92)}50%{transform:rotate(-2deg)}}
-@keyframes beckon {from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
-@keyframes fan-blink {0%,48%{opacity:1}46%{opacity:0}}
-@keyframes fan-lids {0%,48%{opacity:0}46%{opacity:1}}
 @keyframes glint {50%{opacity:.12}}
 @keyframes signal {0%{opacity:.95}75%,100%{opacity:0;inset:-20px}}
